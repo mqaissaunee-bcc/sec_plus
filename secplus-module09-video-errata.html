@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security+ Module 9: Video Errata</title>
+<meta name="description" content="Corrections and omissions for the five explainer videos that accompany Security+ Module 9: Vulnerability Management, Monitoring, and Enterprise Controls.">
+<style>
+:root{
+  --bg:#f6f4ef; --surface:#ffffff; --ink:#1d2430; --muted:#566070; --rule:#d9d5cb;
+  --accent:#0f4c5c; --accent-ink:#ffffff;
+  --fix:#9b2226; --fix-bg:#fbeceb;
+  --omit:#8a5300; --omit-bg:#fdf3df;
+  --clar:#1f4e8c; --clar-bg:#e9f0fa;
+  --said-bg:#f1efe9; --code-bg:#eef1f4;
+  --radius:10px; --gap:1rem;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#12161c; --surface:#1b212a; --ink:#e8ebf0; --muted:#a7b0bd; --rule:#333c48;
+    --accent:#7fd1e0; --accent-ink:#0b1a1f;
+    --fix:#ff9c96; --fix-bg:#3a1d1d;
+    --omit:#f3c26b; --omit-bg:#3a2d12;
+    --clar:#9cc3f5; --clar-bg:#182a44;
+    --said-bg:#232a34; --code-bg:#232a34;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:clamp(1rem,.96rem + .2vw,1.075rem);line-height:1.6}
+.skip-link{position:absolute;left:-999px;top:0;background:var(--accent);color:var(--accent-ink);padding:.75rem 1rem;z-index:10}
+.skip-link:focus{left:.5rem;top:.5rem}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:54rem;margin:0 auto;padding:0 1rem}
+header{border-bottom:4px solid var(--accent);background:var(--surface);padding:1.5rem 0 1.25rem}
+.eyebrow{margin:0;color:var(--muted);font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+h1{margin:.25rem 0 .5rem;font-size:clamp(1.5rem,1.2rem + 1.6vw,2.1rem);line-height:1.2}
+header p.lede{margin:0;color:var(--muted);max-width:44rem}
+main{padding:1.5rem 0 2rem}
+h2{font-size:1.25rem;margin:2.25rem 0 .25rem;padding-top:.5rem;line-height:1.3}
+h2 .len{color:var(--muted);font-weight:400;font-size:.9rem;white-space:nowrap}
+h3{font-size:1.05rem;margin:.35rem 0 .5rem;line-height:1.35}
+.box{background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius);padding:1rem 1.15rem}
+.box p{margin:.4rem 0}
+nav ul{list-style:none;margin:.5rem 0 0;padding:0;display:grid;gap:.25rem}
+nav a{display:block;padding:.6rem .5rem;min-height:44px;border-radius:6px}
+.legend{display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin:.75rem 0 0;padding:0;list-style:none;font-size:.92rem}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.15rem .55rem;border-radius:999px;border:1px solid currentColor}
+.tag.fix{color:var(--fix);background:var(--fix-bg)}
+.tag.omit{color:var(--omit);background:var(--omit-bg)}
+.tag.clar{color:var(--clar);background:var(--clar-bg)}
+article{background:var(--surface);border:1px solid var(--rule);border-left:6px solid var(--rule);border-radius:var(--radius);padding:1rem 1.15rem;margin:var(--gap) 0}
+article.fix{border-left-color:var(--fix)}
+article.omit{border-left-color:var(--omit)}
+article.clar{border-left-color:var(--clar)}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem;margin:0}
+.time{font-family:var(--mono);font-size:.85rem;color:var(--muted)}
+.said{background:var(--said-bg);border-radius:6px;padding:.6rem .8rem;margin:.5rem 0}
+.said b,.right b.lbl{display:block;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:.15rem}
+.right{margin:.6rem 0 0}
+.right p{margin:.35rem 0}
+.tablewrap{overflow-x:auto;margin:.6rem 0 .2rem}
+table{border-collapse:collapse;width:100%;font-size:.94rem}
+caption{text-align:left;color:var(--muted);font-size:.85rem;padding-bottom:.3rem}
+th,td{text-align:left;vertical-align:top;padding:.45rem .6rem;border-bottom:1px solid var(--rule)}
+thead th{border-bottom:2px solid var(--rule);font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+tbody th{font-weight:600;white-space:nowrap}
+code{font-family:var(--mono);background:var(--code-bg);padding:.05rem .3rem;border-radius:4px;font-size:.92em}
+.extra{font-size:.9rem;color:var(--muted)}
+footer{border-top:1px solid var(--rule);padding:1.25rem 0 2rem;color:var(--muted);font-size:.9rem}
+@media (min-width:40rem){nav ul{grid-template-columns:1fr 1fr}}
+@media print{
+  body{background:#fff}
+  nav,.skip-link{display:none}
+  article,.box{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<header>
+  <div class="wrap">
+    <p class="eyebrow">Security+ · Module 9 · Video Errata</p>
+    <h1>Vulnerability Management, Monitoring, and Enterprise Controls</h1>
+    <p class="lede">Corrections and gaps in the five explainer videos for this module. The videos are AI-generated summaries; where a video and the module page disagree, <strong>the module page is correct</strong> and is what the assessment follows.</p>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <section class="box" aria-labelledby="how">
+    <h2 id="how" style="margin-top:0;padding-top:0">How to use this page</h2>
+    <p>Watch each video, then read the notes for it below. Times are approximate positions in the video. Each note is one of three kinds:</p>
+    <ul class="legend">
+      <li><span class="tag fix">Correction</span> the video states something wrong</li>
+      <li><span class="tag omit">Omission</span> the video leaves out testable material</li>
+      <li><span class="tag clar">Clarification</span> the wording could mislead</li>
+    </ul>
+    <nav aria-label="Videos">
+      <ul>
+        <li><a href="#v1">Video 1: Overview and Finding Vulnerabilities</a></li>
+        <li><a href="#v2">Video 2: Analysis and Prioritisation</a></li>
+        <li><a href="#v3">Video 3: Response, Validation, and Reporting</a></li>
+        <li><a href="#v4">Video 4: Alerting and Monitoring</a></li>
+        <li><a href="#v5">Video 5: Enterprise Security Controls</a></li>
+      </ul>
+    </nav>
+  </section>
+
+  <!-- ================= VIDEO 1 ================= -->
+  <section aria-labelledby="v1">
+    <h2 id="v1">Video 1: Overview and Finding Vulnerabilities <span class="len">(7:16)</span></h2>
+
+    <article class="fix">
+      <p class="meta"><span class="tag fix">Correction</span><span class="time">0:44</span></p>
+      <h3>Module 9 is the widest module, covering three objectives</h3>
+      <div class="said"><b>The video says</b>We are starting "the widest objective in the entire course."</div>
+      <div class="right"><b class="lbl">What to know</b>
+        <p>Module 9 is not one objective. It spans three, and none of the videos names them. Exam questions are organised by objective, so know which is which:</p>
+        <div class="tablewrap"><table>
+          <thead><tr><th scope="col">Objective</th><th scope="col">Topic</th><th scope="col">Videos</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">4.3</th><td>Vulnerability management: identify, analyse, prioritise, respond, validate, report</td><td>1, 2, 3</td></tr>
+            <tr><th scope="row">4.4</th><td>Alerting and monitoring concepts and tools</td><td>4</td></tr>
+            <tr><th scope="row">4.5</th><td>Modifying enterprise capabilities to enhance security</td><td>5</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </article>
+
+    <article class="omit">
+      <p class="meta"><span class="tag omit">Omission</span><span class="time">3:49 – 5:00</span></p>
+      <h3>Every identification method has a limitation</h3>
+      <div class="said"><b>The video says</b>It describes what each method finds, but gives a limitation for only two of them (package monitoring and process audits).</div>
+      <div class="right"><b class="lbl">What to know</b>
+        <p>"Which method would miss this?" is a common question shape. Learn the limitation alongside the method:</p>
+        <div class="tablewrap"><table>
+          <thead><tr><th scope="col">Method</th><th scope="col">Limitation</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Static analysis (SAST)</th><td>False positives; cannot see runtime behaviour</td></tr>
+            <tr><th scope="row">Dynamic analysis (DAST)</th><td>Only covers the paths the test actually exercises</td></tr>
+            <tr><th scope="row">Package monitoring</th><td>Needs an accurate component list</td></tr>
+            <tr><th scope="row">Threat feeds</th><td>Indicators age quickly</td></tr>
+            <tr><th scope="row">Penetration testing</th><td>Expensive; a point-in-time snapshot</td></tr>
+            <tr><th scope="row">Bug bounty</th><td>Needs capacity to triage submissions</td></tr>
+            <tr><th scope="row">System / process audit</th><td>Finds process failures, not technical flaws</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ================= VIDEO 2 ================= -->
+  <section aria-labelledby="v2">
+    <h2 id="v2">Video 2: Analysis and Prioritisation <span class="len">(6:51)</span></h2>
+
+    <article class="omit">
+      <p class="meta"><span class="tag omit">Omission</span><span class="time">1:16</span></p>
+      <h3>CVSS severity bands have names</h3>
+      <div class="said"><b>The video says</b>CVSS gives a severity score "banded" from 0.0 to 10.0.</div>
+      <div class="right"><b class="lbl">What to know</b>
+        <p>The video never names the bands. They are <strong>low, medium, high, and critical</strong>. CVE carries identity only and no severity; CVSS supplies the severity.</p>
+        <p class="extra">Beyond the module, for reference: the standard ranges are Low 0.1–3.9, Medium 4.0–6.9, High 7.0–8.9, Critical 9.0–10.0.</p>
+      </div>
+    </article>
+
+    <article class="fix">
+      <p class="meta"><span class="tag fix">Correction</span><span class="time">2:26 – 3:00</span></p>
+      <h3>Exposure factor and organizational impact are different factors</h3>
+      <div class="said"><b>The video says</b>"What about the exposure factor or the organizational impact? Meaning, is this a business critical database… or just a sandbox test box?" It then calls all of the factors "environmental variables."</div>
+      <div class="right"><b class="lbl">What to know</b>
+        <p>The video merges two factors and gives only one definition. Objective 4.3 lists five separate factors, and "environmental variables" is one of the five, not a name for the whole set:</p>
+        <div class="tablewrap"><table>
+          <thead><tr><th scope="col">Factor</th><th scope="col">The question it asks</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Environmental variables</th><td>Is the system internet-facing or on an isolated segment?</td></tr>
+            <tr><th scope="row">Exposure factor</th><td>How much of the asset's value is lost if this is exploited?</td></tr>
+            <tr><th scope="row">Organizational impact</th><td>Is this system business-critical or a test box?</td></tr>
+            <tr><th scope="row">Industry impact</th><td>Is this being exploited in your sector now?</td></tr>
+            <tr><th scope="row">Risk tolerance</th><td>How much residual risk will the organization hold?</td></tr>
+          </tbody>
+        </table></div>
+        <p>Related gap at <span class="time">3:05 – 3:50</span>: the video promises three findings but describes only two, then includes an 8.1 in the answer. The missing one is an <strong>8.1 high on an internal-only system of moderate value, not being exploited</strong>. That is why the order is 6.1, then 8.1, then 9.8.</p>
+      </div>
+    </article>
+
+    <article class="omit">
+      <p class="meta"><span class="tag omit">Omission</span><span class="time">4:36 – 5:00</span></p>
+      <h3>False negatives have more causes, and a specific countermeasure</h3>
+      <div class="said"><b>The video says</b>False negatives come from hosts that were offline or missing from the asset inventory.</div>
+      <div class="right"><b class="lbl">What to know</b>
+        <p>Two more causes are in the module: <strong>credentialed scans that fail silently</strong>, and <strong>vulnerabilities the scanner's database does not cover yet</strong>.</p>
+        <p>The video also skips the answer to the problem: <strong>coverage verification</strong>, which means confirming that everything you believe you scanned was actually scanned. It is a separate task from reading the scan results.</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ================= VIDEO 3 ================= -->
+  <section aria-labelledby="v3">
+    <h2 id="v3">Video 3: Response, Validation, and Reporting <span class="len">(7:05)</span></h2>
+
+    <article class="clar">
+      <p class="meta"><span class="tag clar">Clarification</span><span class="time">1:21</span></p>
+      <h3>Compensating controls are for a control you cannot use, not one that failed</h3>
+      <div class="said"><b>The video says</b>"If a primary control goes down, you can stack up compensating controls."</div>
+      <div class="right"><b class="lbl">What to know</b>
+        <p>A compensating control is <strong>substitute protection where the primary control is unavailable</strong>, for example a system that cannot be patched. It is a planned alternative, not a backup that takes over during an outage.</p>
+      </div>
+    </article>
+
+    <article class="clar">
+      <p class="meta"><span class="tag clar">Clarification</span><span class="time">2:21 – 2:54</span></p>
+      <h3>An exception makes the risk accepted and documented. It does not make the system safe.</h3>
+      <div class="said"><b>The video says</b>The exception must be signed by "a named executive," and in the builder analogy, "the building is safe and legal."</div>
+      <div class="right"><b class="lbl">What to know</b>
+        <p>The module says the building is <em>lawful</em>, not safe. The vulnerability is still there; what changes is that someone accountable chose to accept it and compensating controls are recorded.</p>
+        <p>The acceptor has to be <strong>a named person with the authority to accept that risk</strong>. That is often an executive or system owner, but the requirement is authority, not job title. A defensible exception records five things: the vulnerability, why it is not being remediated, the compensating controls, who accepted the risk by name, and the review date.</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ================= VIDEO 4 ================= -->
+  <section aria-labelledby="v4">
+    <h2 id="v4">Video 4: Alerting and Monitoring <span class="len">(6:43)</span></h2>
+
+    <article class="clar">
+      <p class="meta"><span class="tag clar">Clarification</span><span class="time">4:26 – 4:58</span></p>
+      <h3>SCAP is not a configuration standard, and the tools each need a definition</h3>
+      <div class="said"><b>The video says</b>"SCAP and benchmarks for configuration standards," inside a quick list of tool names.</div>
+      <div class="right"><b class="lbl">What to know</b>
+        <p>These are two different things. <strong>Benchmarks</strong> are the published configuration standards (from Module 8). <strong>SCAP</strong> is the standard that lets tools express and check configuration and vulnerability state in a consistent way. SCAP is how a benchmark gets checked automatically.</p>
+        <p>The video lists the other tools without saying what they do:</p>
+        <div class="tablewrap"><table>
+          <thead><tr><th scope="col">Tool</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Agent-based</th><td>Software on each host; deep visibility, but must be deployed and maintained</td></tr>
+            <tr><th scope="row">Agentless</th><td>Nothing installed; less depth, works where agents cannot go</td></tr>
+            <tr><th scope="row">Antivirus</th><td>Signature and heuristic detection of known malicious files</td></tr>
+            <tr><th scope="row">DLP</th><td>Detects and blocks sensitive data leaving by defined channels</td></tr>
+            <tr><th scope="row">SNMP traps</th><td>Devices push notifications when defined events occur</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </article>
+
+    <article class="clar">
+      <p class="meta"><span class="tag clar">Clarification</span><span class="time">5:40</span></p>
+      <h3>NetFlow does not get around encryption</h3>
+      <div class="said"><b>The video says</b>NetFlow "completely bypasses the whole encryption problem."</div>
+      <div class="right"><b class="lbl">What to know</b>
+        <p>NetFlow never sees content, encrypted or not. It records <strong>metadata</strong>: which hosts communicated, when, and how much. Encrypted traffic stays unreadable. NetFlow is still useful because the pattern (41 GB to an unfamiliar address overnight) is visible without the content.</p>
+        <p>If a question asks what was <em>in</em> the traffic, NetFlow is the wrong answer.</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ================= VIDEO 5 ================= -->
+  <section aria-labelledby="v5">
+    <h2 id="v5">Video 5: Enterprise Security Controls <span class="len">(8:54)</span></h2>
+
+    <article class="clar">
+      <p class="meta"><span class="tag clar">Clarification</span><span class="time">1:09</span></p>
+      <h3>A permissive rule higher up makes the rule below it unreachable</h3>
+      <div class="said"><b>The video says</b>A permissive rule at the top will "completely bypass" a restrictive rule lower down.</div>
+      <div class="right"><b class="lbl">What to know</b>
+        <p>Nothing is bypassed. Rules are checked in order and the first match decides, so traffic that matches the permissive rule never reaches the restrictive one. The lower rule is <strong>unreachable</strong>. The fix is to put the more specific rule above the more general one.</p>
+      </div>
+    </article>
+
+    <article class="omit">
+      <p class="meta"><span class="tag omit">Omission</span><span class="time">2:43 – 3:15</span></p>
+      <h3>The "web" half of web and DNS filtering is missing</h3>
+      <div class="said"><b>The video says</b>The section is titled "Web and DNS filtering" but covers DNS filtering only.</div>
+      <div class="right"><b class="lbl">What to know</b>
+        <p>This is the largest gap in the series. Objective 4.5 names six web-filtering approaches:</p>
+        <div class="tablewrap"><table>
+          <thead><tr><th scope="col">Approach</th><th scope="col">How it works</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Centralised proxy</th><td>Traffic is routed through an inspection point on the network</td></tr>
+            <tr><th scope="row">Agent-based</th><td>Software on the endpoint filters wherever the device is</td></tr>
+            <tr><th scope="row">URL scanning</th><td>Checks the specific address requested</td></tr>
+            <tr><th scope="row">Content categorisation</th><td>Sorts sites into categories that policy permits or blocks</td></tr>
+            <tr><th scope="row">Reputation</th><td>Scores destinations by observed behaviour and age</td></tr>
+            <tr><th scope="row">Block rules</th><td>Explicit allow or deny for named destinations</td></tr>
+          </tbody>
+        </table></div>
+        <p>Agent-based filtering has largely replaced the centralised proxy because a proxy only inspects traffic that passes through it, and remote workers' traffic does not.</p>
+      </div>
+    </article>
+
+    <article class="fix">
+      <p class="meta"><span class="tag fix">Correction</span><span class="time">3:41 – 4:36</span></p>
+      <h3>SPF does not block anything, and DMARC's three policies are none, quarantine, reject</h3>
+      <div class="said"><b>The video says</b>SPF lists servers "legally allowed" to send and "effectively outlaws anything else." For DMARC: "Should it hold the email? Quarantine it? Reject it entirely?"</div>
+      <div class="right"><b class="lbl">What to know</b>
+        <p><strong>SPF only publishes</strong> which servers may send for a domain. It has nothing to do with law, and it does not decide what happens to mail that fails. That decision belongs to DMARC.</p>
+        <p><strong>DMARC has exactly three policy values:</strong> <code>none</code>, <code>quarantine</code>, and <code>reject</code>. "Hold" is not one of them, and the video leaves out <code>none</code> (take no action, just send reports), which is the one most often tested.</p>
+        <p>Also missing: the receiver verifies a DKIM signature against a <strong>key the domain publishes</strong>.</p>
+      </div>
+    </article>
+
+    <article class="omit">
+      <p class="meta"><span class="tag omit">Omission</span><span class="time">5:25 – 6:55</span></p>
+      <h3>Know which controls detect, which prevent, and which do both</h3>
+      <div class="said"><b>The video says</b>The tools "passively detect issues or actively prevent them," without saying which is which. It describes DLP as only "flagging" data.</div>
+      <div class="right"><b class="lbl">What to know</b>
+        <div class="tablewrap"><table>
+          <thead><tr><th scope="col">Control</th><th scope="col">Detects or prevents</th><th scope="col">Note</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">File integrity monitoring</th><td>Detects</td><td>Alerts when files that should not change do</td></tr>
+            <tr><th scope="row">DLP</th><td>Both</td><td>Detects <em>and blocks</em>, not only flags</td></tr>
+            <tr><th scope="row">NAC</th><td>Prevents</td><td>Controls what may join the network</td></tr>
+            <tr><th scope="row">EDR / XDR</th><td>Both</td><td>XDR correlates across more sources than endpoints alone</td></tr>
+            <tr><th scope="row">User behaviour analytics</th><td>Detects</td><td>Catches insiders and stolen credentials</td></tr>
+            <tr><th scope="row">Group Policy</th><td>Prevents</td><td>Centrally enforces Windows configuration</td></tr>
+            <tr><th scope="row">SELinux</th><td>Prevents</td><td>Mandatory access control on Linux</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </article>
+
+    <article class="omit">
+      <p class="meta"><span class="tag omit">Omission</span><span class="time">7:03 – 7:38</span></p>
+      <h3>The secure replacements are never named, and two pairs are skipped</h3>
+      <div class="said"><b>The video says</b>Upgrade from "HTTP, FTP, and Telnet to their secure encrypted counterparts."</div>
+      <div class="right"><b class="lbl">What to know</b>
+        <p>The video does not say what the counterparts are and leaves out SNMP and LDAP. The full list from the module:</p>
+        <div class="tablewrap"><table>
+          <thead><tr><th scope="col">Instead of</th><th scope="col">Use</th><th scope="col">Common ports <span class="extra">(beyond the module)</span></th></tr></thead>
+          <tbody>
+            <tr><th scope="row">HTTP</th><td>HTTPS</td><td>80 → 443</td></tr>
+            <tr><th scope="row">FTP</th><td>SFTP or FTPS</td><td>21 → 22 (SFTP) or 990 (FTPS)</td></tr>
+            <tr><th scope="row">Telnet</th><td>SSH</td><td>23 → 22</td></tr>
+            <tr><th scope="row">SNMPv1 / v2c</th><td>SNMPv3</td><td>161 for both; v3 adds authentication and encryption</td></tr>
+            <tr><th scope="row">LDAP</th><td>LDAPS</td><td>389 → 636</td></tr>
+          </tbody>
+        </table></div>
+        <p>The objective covers protocol selection, port selection, and transport method. The video is right about the rule: disable the unencrypted predecessor, do not just prefer the secure one.</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="box" aria-labelledby="keep" style="margin-top:2rem">
+    <h2 id="keep" style="margin-top:0;padding-top:0">What the videos get right</h2>
+    <p>The three exam discriminators for this module are all stated correctly in the videos, and are worth rewatching:</p>
+    <ul>
+      <li>A CVSS base score is severity, not priority. Environment decides. (Video 2)</li>
+      <li>Remediation includes segmentation, compensating controls, and documented exceptions, not only patching. (Video 3)</li>
+      <li>SPF, DKIM, and DMARC authenticate the domain, so a lookalike domain the attacker controls passes all three. (Video 5)</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Built for <span class="program">Security+ · Module 9</span> · Brookdale Community College · <span class="year">2026</span></p>
+  </div>
+</footer>
+</body>
+</html>
