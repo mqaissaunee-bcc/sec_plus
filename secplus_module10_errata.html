@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security+ Module 10: Video Errata</title>
+<style>
+:root{
+  --bg-0:#f4f7fb;--bg-1:#e9eef6;--card:#ffffff;--card-2:#f0f4fa;--line:#cfd8e6;
+  --text:#16202e;--muted:#5a6a80;--brand:#1668c9;--danger:#c22e2e;--ok:#1c7a4b;--warn:#a86400;
+  --sans:Lato,"Segoe UI",system-ui,-apple-system,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --radius:14px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg-0:#0b1220;--bg-1:#131c2e;--card:#1b2537;--card-2:#222e44;--line:#33415c;
+    --text:#e8edf5;--muted:#9fb0c9;--brand:#4da3ff;--danger:#ff5c5c;--ok:#2fbf71;--warn:#f5a524;
+  }
+}
+:root[data-theme="dark"]{
+  --bg-0:#0b1220;--bg-1:#131c2e;--card:#1b2537;--card-2:#222e44;--line:#33415c;
+  --text:#e8edf5;--muted:#9fb0c9;--brand:#4da3ff;--danger:#ff5c5c;--ok:#2fbf71;--warn:#f5a524;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg-0);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.6}
+a{color:var(--brand)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;background:var(--card);padding:8px 12px;border-radius:8px;z-index:10}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header{background:var(--bg-1);border-bottom:1px solid var(--line);padding:28px 0 24px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(1.6rem,4.5vw,2.2rem);line-height:1.2;margin:.35rem 0 .6rem;text-wrap:balance}
+.lede{margin:0;color:var(--muted);max-width:62ch}
+.links{margin:16px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--text);text-decoration:none;font-size:.92rem;font-family:inherit;cursor:pointer}
+.btn:hover{border-color:var(--brand)}
+main{padding:8px 0 40px}
+h2{font-size:1.3rem;margin:36px 0 4px;display:flex;align-items:baseline;gap:10px}
+h2 .count{font-family:var(--mono);font-size:.8rem;color:var(--muted);font-weight:400}
+.sub{margin:0 0 16px;color:var(--muted);font-size:.95rem}
+ol.items{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.item{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--danger);border-radius:var(--radius);padding:16px 18px}
+.missing .item{border-left-color:var(--warn)}
+.where{font-family:var(--mono);font-size:.78rem;color:var(--muted);letter-spacing:.03em}
+h3{font-size:1.08rem;margin:.2rem 0 .6rem;line-height:1.35}
+dl{margin:0;display:grid;gap:8px}
+dt{font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+dd{margin:0}
+.says dt{color:var(--danger)}
+.right dt{color:var(--ok)}
+.gap dt{color:var(--warn)}
+.says dd{font-style:italic}
+.more{margin:.7rem 0 0;padding-top:.6rem;border-top:1px dashed var(--line);font-size:.9rem;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:20px 0 36px;color:var(--muted);font-size:.88rem}
+footer p{margin:.3rem 0}
+@media print{
+  body{background:#fff;font-size:11pt}
+  header{background:none}
+  .btn,.skip{display:none}
+  .item{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header>
+  <div class="wrap">
+    <div class="top">
+      <span class="eyebrow">Security+ · Module 10 · Video errata</span>
+      <button class="btn" id="theme" type="button" aria-pressed="false">Dark</button>
+    </div>
+    <h1>Corrections to the Module 10 explainer videos</h1>
+    <p class="lede">The five explainer videos are a summary of Module 10: Identity, Automation, Incident Response, and Forensics. Where a video and the module page disagree, the module page is correct. These ten items are the ones worth knowing before the assessment.</p>
+    <p class="links">
+      <a class="btn" href="https://mqaissaunee-bcc.github.io/sec_plus/secplus_module10.html">Open Module 10</a>
+      <a class="btn" href="https://app.screencast.com/collections/g000300xnywLKn5HOeucYnBgE5NUG">Open the videos</a>
+    </p>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <section aria-labelledby="h-corr">
+    <h2 id="h-corr">Corrections <span class="count">5 items</span></h2>
+    <p class="sub">Things a video states that are wrong or misleading.</p>
+    <ol class="items">
+
+      <li class="item">
+        <span class="where">Episodes 1, 2, 3 and 5 · opening lines</span>
+        <h3>These videos belong to Module 10, not Module 9</h3>
+        <dl>
+          <div class="says"><dt>The video says</dt><dd>&ldquo;We're diving into module nine.&rdquo; Episodes 2 and 5 add the title &ldquo;vulnerability management, monitoring, and enterprise controls.&rdquo;</dd></div>
+          <div class="right"><dt>Correct</dt><dd>All five episodes cover Module 10: Identity, Automation, Incident Response, and Forensics. The title read out in Episodes 2 and 5 is Module 9's.</dd></div>
+        </dl>
+      </li>
+
+      <li class="item">
+        <span class="where">Episode 2 · 2:34</span>
+        <h3>ABAC is multi-attribute, not multifactor</h3>
+        <dl>
+          <div class="says"><dt>The video says</dt><dd>ABAC performs a &ldquo;multi factor evaluation.&rdquo;</dd></div>
+          <div class="right"><dt>Correct</dt><dd>ABAC evaluates several <strong>attributes</strong> in one policy: role, device, location, time, and data classification. That is an access control (authorization) decision. Multifactor authentication is a different topic: proving who you are with two different kinds of factor. Keep the two terms apart on the exam.</dd></div>
+        </dl>
+        <p class="more">Read more: Access Control, MFA, and Privileged Access &rarr; The access control models</p>
+      </li>
+
+      <li class="item">
+        <span class="where">Episode 2 · 6:49</span>
+        <h3>Group nesting is about groups, not folders</h3>
+        <dl>
+          <div class="says"><dt>The video says</dt><dd>Users inherit access &ldquo;through hidden layers of nested folders.&rdquo;</dd></div>
+          <div class="right"><dt>Correct</dt><dd>The problem is nested <strong>groups</strong>: groups placed inside other groups. Someone added to an inner group inherits everything the outer groups confer, which is why an access review must show effective permissions, not group names.</dd></div>
+        </dl>
+        <p class="more">Read more: Access Control, MFA, and Privileged Access &rarr; Permission assignment in practice</p>
+      </li>
+
+      <li class="item">
+        <span class="where">Episode 3 · 5:03</span>
+        <h3>The 80/20 analyst workload figure is not from the module</h3>
+        <dl>
+          <div class="says"><dt>The video says</dt><dd>An ideal analyst spends about 80% of the time on judgement and threat hunting and 20% on repetitive triage.</dd></div>
+          <div class="right"><dt>Correct</dt><dd>That split does not appear in the module or in the exam objectives, so do not memorise it. The point to keep is the benefit itself: analysts leave roles made up of repetitive manual work, so automating that work is an <strong>employee retention</strong> measure with a direct security consequence.</dd></div>
+        </dl>
+        <p class="more">Read more: Automation and Orchestration &rarr; The benefits, stated precisely</p>
+      </li>
+
+      <li class="item">
+        <span class="where">Episode 3 · 6:31 to 6:47</span>
+        <h3>Single point of failure is its own cost</h3>
+        <dl>
+          <div class="says"><dt>The video says</dt><dd>If automation is not treated like production code, the platform &ldquo;becomes a very dangerous single point of failure.&rdquo;</dd></div>
+          <div class="right"><dt>Correct</dt><dd>These are two separate costs. <strong>Single point of failure</strong> means that if the automation platform stops, everything it does stops, however well the code is written. Review, version control, documentation, and an owner address a different pair of risks: supportability and mistakes amplified at machine speed. The module lists five costs in all: complexity, cost, single point of failure, technical debt, and ongoing supportability. The video skips the first two.</dd></div>
+        </dl>
+        <p class="more">Read more: Automation and Orchestration &rarr; What automation costs</p>
+      </li>
+
+    </ol>
+  </section>
+
+  <section class="missing" aria-labelledby="h-miss">
+    <h2 id="h-miss">Not in the video <span class="count">5 items</span></h2>
+    <p class="sub">Module content the videos leave out that you still need.</p>
+    <ol class="items">
+
+      <li class="item">
+        <span class="where">Episode 1 · Identity proofing and attestation</span>
+        <h3>How attestation fails</h3>
+        <dl>
+          <div class="gap"><dt>What's missing</dt><dd>The video defines attestation but not its characteristic failure, <strong>rubber-stamping</strong>: a manager handed two hundred entries and a deadline approves them all. Attestation works when the review is small enough to read, the reviewer knows what the person does, and removing access is as easy as approving it. It is the control that catches privilege creep and orphaned accounts.</dd></div>
+        </dl>
+        <p class="more">Read more: Identity Management &rarr; Identity proofing and attestation</p>
+      </li>
+
+      <li class="item">
+        <span class="where">Episode 2 · Access control models</span>
+        <h3>The fifth model: rule-based access control</h3>
+        <dl>
+          <div class="gap"><dt>What's missing</dt><dd>The video covers four models (MAC, DAC, RBAC, ABAC). The module has five. <strong>Rule-based</strong> access control applies system-wide rules uniformly, as in firewall and network policy. Do not confuse it with role-based access control, which shares the same initials.</dd></div>
+        </dl>
+        <p class="more">Read more: Access Control, MFA, and Privileged Access &rarr; The access control models</p>
+      </li>
+
+      <li class="item">
+        <span class="where">Episode 2 · MFA and password concepts</span>
+        <h3>Comparing the MFA options, and two password terms</h3>
+        <dl>
+          <div class="gap"><dt>What's missing</dt><dd>Only the security key and location are discussed. Also know: <strong>biometrics</strong> cannot be changed once compromised; a <strong>hard token</strong> is a dedicated device and a <strong>soft token</strong> is a phone app; and an <strong>SMS code</strong> is the weakest common option, open to interception and SIM swap. A code from an authenticator app can still be phished, which a security key prevents. A password plus a security question is one factor used twice, not MFA. From the password table, the video omits <strong>minimum password age</strong> (stops cycling straight back to a favourite) and <strong>passwordless</strong> sign-in.</dd></div>
+        </dl>
+        <p class="more">Read more: Access Control, MFA, and Privileged Access &rarr; Multifactor authentication; Password concepts</p>
+      </li>
+
+      <li class="item">
+        <span class="where">Episode 3 · Tasks made for machines</span>
+        <h3>Four automation use cases from Objective 4.7</h3>
+        <dl>
+          <div class="gap"><dt>What's missing</dt><dd>The video covers provisioning, resource provisioning, guard rails, and ticketing. The objective also names <strong>security groups</strong> (membership derived from authoritative data), <strong>enabling and disabling services</strong>, <strong>continuous integration and testing</strong> (security checks on every change), and <strong>integrations and APIs</strong> (tools acting on each other's findings).</dd></div>
+        </dl>
+        <p class="more">Read more: Automation and Orchestration &rarr; Where automation is applied</p>
+      </li>
+
+      <li class="item">
+        <span class="where">Episode 5 · Order of volatility; Data sources</span>
+        <h3>Two lists the video cuts short</h3>
+        <dl>
+          <div class="gap"><dt>What's missing</dt><dd>The <strong>order of volatility</strong> has seven levels, and the video stops at five. After disk contents come logs on remote systems (until retention expires) and then backups and archives (longest). The <strong>data sources</strong> in Objective 4.9 also go beyond the video's firewall, application, endpoint, OS, and metadata: add IDS/IPS logs, network logs and flow data, packet captures, vulnerability scans, and dashboards and reports, and know what question each one answers. One more detail on acquisition: the image hash is recorded and <strong>re-verified later</strong>, not only taken once.</dd></div>
+        </dl>
+        <p class="more">Read more: Digital Forensics and Data Sources &rarr; Acquisition and order of volatility; Data sources for an investigation</p>
+      </li>
+
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Timestamps are approximate. Quotations come from the videos' automatic transcripts.</p>
+    <p>Security+ · Brookdale Community College · 2026</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('theme');
+  function isDark(){
+    var t=root.getAttribute('data-theme');
+    return t ? t==='dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  function paint(){ var d=isDark(); btn.textContent=d?'Light':'Dark'; btn.setAttribute('aria-pressed',d?'true':'false'); }
+  btn.addEventListener('click',function(){ root.setAttribute('data-theme',isDark()?'light':'dark'); paint(); });
+  paint();
+})();
+</script>
+</body>
+</html>
