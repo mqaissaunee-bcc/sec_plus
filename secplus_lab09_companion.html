@@ -328,17 +328,15 @@ html[data-present="on"][data-pm-index="0"] .container > .callout{display:block!i
 <p class="why">In this section, you will load the Firewall configuration file.</p>
 <div class="onmachine" data-vm="WinOS"><span class="vm-ico" aria-hidden="true">🪟</span>On WinOS</div>
 <div class="step"><p><span class="snum">1</span> Click on the WinOS tab to access the WinOS. Click the dropdown menu and choose the Send CTRL + ALT + DELETE option.</p>
-<div class="shot-mark"><span class="cam">📸</span><span><b>Screenshot for your report:</b> <span class="shot">VM built.</span> the new VM in Hyper-V.</span></div>
 </div>
 <div class="step"><p><span class="snum">2</span> Log in as administrator using the password NDGlabpass123!.</p>
-<div class="shot-mark"><span class="cam">📸</span><span><b>Screenshot for your report:</b> <span class="shot">OS installed.</span> the guest OS running.</span></div>
 </div>
 <div class="step"><p><span class="snum">3</span> Once logged in, click the Server Manager icon to launch it.</p>
 </div>
 <div class="step"><p><span class="snum">4</span> In the Tools menu, select the Hyper-V Manager option.</p>
 </div>
 <div class="step"><p><span class="snum">5</span> The Hyper-V Manager will open. Select WINOS &gt; New &gt; Virtual Machine.</p>
-</div>
+<div class="shot-mark"><span class="cam">📸</span><span><b>Screenshot for your report:</b> <span class="shot">VM built.</span> the new VM in Hyper-V.</span></div></div>
 <div class="step"><p><span class="snum">6</span> Type NetLab-Testing as the Name, click Next to continue.</p>
 </div>
 <div class="step"><p><span class="snum">7</span> At the Specify Generation step, click to check the Generation 1 option. Click Next to continue.</p>
@@ -370,10 +368,9 @@ html[data-present="on"][data-pm-index="0"] .container > .callout{display:block!i
 <div class="step"><p><span class="snum">3</span> If you miss the chance to press the key the first time. You can click the Action menu and Reset the machine to retry. When asked, Are you sure… click the Reset button.</p>
 </div>
 <div class="step"><p><span class="snum">4</span> Once the ISO is booted, you will see the Windows Setup window. Leave everything to its default setting and click the Next button. You may want to maximize the window to full screen to have a better interaction with the VM.</p>
-<div class="shot-mark"><span class="cam">📸</span><span><b>Screenshot for your report:</b> <span class="shot">Effect.</span> the enforced setting visible on the client.</span></div>
 </div>
 <div class="step"><p><span class="snum">5</span> On the next screen, click the Install Now button.</p>
-</div>
+<div class="shot-mark"><span class="cam">📸</span><span><b>Screenshot for your report:</b> <span class="shot">OS installed.</span> the guest OS running.</span></div></div>
 <div class="step"><p><span class="snum">6</span> Click I don't have a product key on this screen.</p>
 </div>
 <div class="step"><p><span class="snum">7</span> On the next screen, click to select Windows 10 Pro, then click the Next button.</p>
@@ -433,8 +430,7 @@ html[data-present="on"][data-pm-index="0"] .container > .callout{display:block!i
 <div class="step"><p><span class="snum">11</span> On the You will need the following information window, click Next.</p>
 </div>
 <div class="step"><p><span class="snum">12</span> In the next step, we will be using the lab2-user account to join the domain. Type lab2-user as the User name, and NDGlabpass123! as the Password, then NETLAB.LOCAL as the Domain name. Click Next once finished.</p>
-<div class="shot-mark"><span class="cam">📸</span><span><b>Screenshot for your report:</b> <span class="shot">Domain joined.</span> the join confirmation.</span></div>
-</div>
+<div class="shot-mark"><span class="cam">📸</span><span><b>Screenshot for your report:</b> <span class="shot">Domain joined.</span> the join confirmation.</span></div></div>
 <div class="step"><p><span class="snum">13</span> On the new screen, we will change the Computer name to NETLAB-TESTING and Computer domain to NETLAB.LOCAL. Click Next to continue.</p>
 </div>
 <div class="step"><p><span class="snum">14</span> Next, type administrator for User name, NDGlabpass123! for Password, and NETLAB.LOCAL as the Domain. Click OK to proceed.</p>
@@ -462,8 +458,7 @@ html[data-present="on"][data-pm-index="0"] .container > .callout{display:block!i
 <div class="step"><p><span class="snum">2</span> You should have the Server Manager window up right now. If not, click the Server Manager icon on the taskbar to open it.</p>
 </div>
 <div class="step"><p><span class="snum">3</span> In the Server Manager window, go to the upper-right corner, click the Tools menu and select Group Policy Management.</p>
-<div class="shot-mark"><span class="cam">📸</span><span><b>Screenshot for your report:</b> <span class="shot">GPO linked.</span> the policy linked/edited in Group Policy Management.</span></div>
-</div>
+<div class="shot-mark"><span class="cam">📸</span><span><b>Screenshot for your report:</b> <span class="shot">GPO linked.</span> the policy linked/edited in Group Policy Management.</span></div></div>
 <div class="step"><p><span class="snum">4</span> The Group Policy Management window will appear. Right-click on the Default Domain Policy, select Edit…</p>
 </div>
 <div class="step"><p><span class="snum">5</span> This will bring up the Group Policy Management Editor. In the editor window, under User Configuration, click to expand Policies &gt; Administrative Templates: Policy definition, then click on Start Menu and Taskbar.</p>
@@ -483,10 +478,9 @@ html[data-present="on"][data-pm-index="0"] .container > .callout{display:block!i
 <div class="step"><p><span class="snum">12</span> Next, click the Type here to search the area on the taskbar, type powershell, then press Enter.</p>
 </div>
 <div class="step"><p><span class="snum">13</span> In the PowerShell window, type gpupdate, then press Enter to run the command. This will force an update to the Group Policy immediately. Otherwise, the Group Policy will update itself in the next update cycle. When it's done, you will see two successful messages; one is for Computer Policy, and the other is for User Policy.</p>
-<div class="shot-mark"><span class="cam">📸</span><span><b>Screenshot for your report:</b> <span class="shot">Applied.</span> <code class='inl'>gpupdate /force</code> completing.</span></div>
-</div>
+<div class="shot-mark"><span class="cam">📸</span><span><b>Screenshot for your report:</b> <span class="shot">Applied.</span> <code class='inl'>gpupdate /force</code> completing.</span></div></div>
 <div class="step"><p><span class="snum">14</span> Now the Group Policy is up to date, we want to observe the difference between before and after. So, let's repeat everything in step 11. Notice the Unpin from taskbar option is gone. However, we still have the Store icon showing in the taskbar. If you remember, the instruction says it will be removed after the next login. So, let's check it by logging out and then logging back in.</p>
-</div>
+<div class="shot-mark"><span class="cam">📸</span><span><b>Screenshot for your report:</b> <span class="shot">Effect.</span> the enforced setting visible on the client.</span></div></div>
 <div class="step"><p><span class="snum">15</span> Right-click the Windows Start button and select Shut down or sign out &gt; Sign out.</p>
 </div>
 <div class="step"><p><span class="snum">16</span> Log back in using the password NDGlabpass123!.</p>

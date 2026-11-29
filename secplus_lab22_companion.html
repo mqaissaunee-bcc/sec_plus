@@ -377,16 +377,14 @@ html[data-present="on"][data-pm-index="0"] .container > .callout{display:block!i
 <p class="why">id, seq, len IP headers; identification, protocol (1=ICMP), total length</p>
 </div>
 <div class="step"><p><span class="snum">20</span> After a minute, press CTRL+C to stop tcpdump from running and discontinue the network capture.</p>
-<div class="shot-mark"><span class="cam">📸</span><span><b>Screenshot for your report:</b> <span class="shot">tcpdump capture.</span> output filtered to ICMP or ARP.</span></div>
 </div>
 <div class="step"><p><span class="snum">21</span> From an administrator's standpoint, we may want to save the output from a tcpdump capture and save it automatically into a compatible file to view later with a program such as Wireshark. Initiate the command below to capture traffic on the 192.168.1.0/24 network and send it to a file. If prompted with a password, enter NDGlabpass123!. sysadmin@seconion ~$ sudo tcpdump icmp -i ens192 -s 0 -w netcapture1.pcap -c 100 The following table lists details of the options used with the tcpdump command icmp Captures only ICMP packets (works for tcp, udp, and</p>
-<div class="shot-mark"><span class="cam">📸</span><span><b>Screenshot for your report:</b> <span class="shot">Saved pcap.</span> a capture written with <code class='inl'>-w</code>.</span></div>
 <div class="callout tip"><span class="tag">[NOTE]</span> icmp)</div>
 <p class="why">-i eth0 Use interface zero</p>
 <p class="why">-s 0 Disables default packet size, date and time format</p>
 <p class="why">-w Write to a captured file, instead of displaying to the screen</p>
 <p class="why">-c Split the captures into files of this size</p>
-</div>
+<div class="shot-mark"><span class="cam">📸</span><span><b>Screenshot for your report:</b> <span class="shot">tcpdump capture.</span> output filtered to ICMP or ARP.</span></div></div>
 <div class="step"><p><span class="snum">22</span> Wait for about 1-2 minutes until all 100 packets are captured.</p>
 </div>
 <div class="step"><p><span class="snum">23</span> To view the captured file in a graphical user interface like Wireshark, enter the command below in the SecOnion terminal. If prompted with a password, enter NDGlabpass123!. sysadmin@seconion ~$ sudo wireshark netcapture1.pcap</p>
@@ -406,8 +404,7 @@ html[data-present="on"][data-pm-index="0"] .container > .callout{display:block!i
 <div class="step"><p><span class="snum">2</span> In a Terminal window, enter the ARP command below and examine the results. sysadmin@seconion ~$ arp -n</p>
 </div>
 <div class="step"><p><span class="snum">3</span> Enter the command below to capture ARP packets. If prompted for a password, enter NDGlabpass123!. sysadmin@seconion ~$ sudo tcpdump -i ens160 -nn -e arp</p>
-<div class="shot-mark"><span class="cam">📸</span><span><b>Screenshot for your report:</b> <span class="shot">SFTP protected.</span> the SFTP capture — key exchange then encrypted packets.</span></div>
-</div>
+<div class="shot-mark"><span class="cam">📸</span><span><b>Screenshot for your report:</b> <span class="shot">Saved pcap.</span> a capture written with <code class='inl'>-w</code>.</span></div></div>
 <div class="onmachine" data-vm="UbuntuSRV"><span class="vm-ico" aria-hidden="true">🖧</span>On UbuntuSRV</div>
 <div class="step"><p><span class="snum">4</span> Launch the UbuntuSRV virtual machine to access the graphical login screen.</p>
 </div>
@@ -422,7 +419,6 @@ html[data-present="on"][data-pm-index="0"] .container > .callout{display:block!i
 <div class="step"><p><span class="snum">8</span> Switch back to SecOnion and press CTRL+C to stop the tcpdump capture. Notice the ARP output: HH:MM:SS:mmmmmm srcMAC &gt; dstMAC: ptype, len, request/response, length.</p>
 </div>
 <div class="step"><p><span class="snum">9</span> Enter the command below to display the ARP table. Notice the ARP entry for the IP address 192.168.0.1 is showing in the orange square. sysadmin@seconion ~$ arp -n</p>
-<div class="shot-mark"><span class="cam">📸</span><span><b>Screenshot for your report:</b> <span class="shot">Reassembled.</span> NetworkMiner showing carved HTTP content/credentials.</span></div>
 </div>
 </div>
 <div class="subsection"><span class="phase-tag">Task 2</span><h3>Using Wireshark to Capture &amp; Analyze Network Traffic</h3>
@@ -490,8 +486,7 @@ html[data-present="on"][data-pm-index="0"] .container > .callout{display:block!i
 <div class="step"><p><span class="snum">2</span> In the Wireshark window, to the left side of the Capture section, scroll down and find ens192, click to select, then click the Start button.</p>
 </div>
 <div class="step"><p><span class="snum">3</span> Now, switch the focus to the Kali machine. Change focus to the terminal and type the command below to connect to the FTP server located on the WinOS Server. When prompted for a username and password, enter anonymous as the user and anonymous again as the password. kali@kali ~$ ftp 192.168.0.50</p>
-<div class="shot-mark"><span class="cam">📸</span><span><b>Screenshot for your report:</b> <span class="shot">FTP exposed.</span> Wireshark showing the FTP username and password in plaintext.</span></div>
-</div>
+<div class="shot-mark"><span class="cam">📸</span><span><b>Screenshot for your report:</b> <span class="shot">FTP exposed.</span> Wireshark showing the FTP username and password in plaintext.</span></div></div>
 <div class="step"><p><span class="snum">4</span> Once the FTP connection is complete, type exit to exit out of the connection. ftp&gt; exit</p>
 </div>
 <div class="step"><p><span class="snum">5</span> Switch back to the Wireshark window on SecOnion and press the Stop Capture button.</p>
@@ -514,7 +509,7 @@ html[data-present="on"][data-pm-index="0"] .container > .callout{display:block!i
 <div class="step"><p><span class="snum">5</span> Switch to the SecOnion system and stop the capture by clicking the Stop Capture button.</p>
 </div>
 <div class="step"><p><span class="snum">6</span> Locate the Diffie-Hellman key exchange between the client and the SFTP service. After the key exchange, the packets that follow are encrypted over the medium. Feel free to clear the filter and examine the traffic. You will no longer see the username and password in clear text compared to FTP.</p>
-</div>
+<div class="shot-mark"><span class="cam">📸</span><span><b>Screenshot for your report:</b> <span class="shot">SFTP protected.</span> the SFTP capture — key exchange then encrypted packets.</span></div></div>
 <div class="step"><p><span class="snum">7</span> Close the Wireshark application. When prompted, click Quit without Saving.</p>
 </div>
 <div class="step"><p><span class="snum">8</span> Leave the SecOnion viewer open to continue with the next task.</p>
@@ -524,8 +519,7 @@ html[data-present="on"][data-pm-index="0"] .container > .callout{display:block!i
 </div>
 <div class="subsection"><span class="phase-tag">Task 3.1</span><h3>Using dumpcap to Capture HTTP Traffic</h3>
 <div class="step"><p><span class="snum">1</span> While on the SecOnion system, focus on the terminal window and enter the command below. If prompted for a password, enter NDGlabpass123!. sysadmin@seconion ~$ sudo dumpcap -P -i ens192 -w /tmp/netcapture2.pcap</p>
-<div class="shot-mark"><span class="cam">📸</span><span><b>Screenshot for your report:</b> <span class="shot">dumpcap.</span> a <code class='inl'>dumpcap</code> capture running.</span></div>
-</div>
+<div class="shot-mark"><span class="cam">📸</span><span><b>Screenshot for your report:</b> <span class="shot">dumpcap.</span> a <code class='inl'>dumpcap</code> capture running.</span></div></div>
 <div class="onmachine" data-vm="Kali"><span class="vm-ico" aria-hidden="true">🐉</span>On Kali</div>
 <div class="step"><p><span class="snum">2</span> Switch focus to the Kali system, start a browser, then go to address 192.168.0.50 followed by pressing the Enter key. Wait until the page finishes loading. The address should return the Internet Information Services default page on Windows Server.</p>
 </div>
@@ -536,7 +530,7 @@ html[data-present="on"][data-pm-index="0"] .container > .callout{display:block!i
 </div>
 <div class="subsection"><span class="phase-tag">Task 3.2</span><h3>Using Network Miner to Capture HTTP Traffic</h3>
 <div class="step"><p><span class="snum">1</span> While in the Terminal, enter the command sudo networkminer to open the program (enter NDGlabpass123! if prompted for a password). On the Network Miner application window, navigate to File &gt; Open.</p>
-</div>
+<div class="shot-mark"><span class="cam">📸</span><span><b>Screenshot for your report:</b> <span class="shot">Reassembled.</span> NetworkMiner showing carved HTTP content/credentials.</span></div></div>
 <div class="step"><p><span class="snum">2</span> Select the My Computer icon from the left pane. On the right side, double-click HDD (xfs, mapper/system-tmp).</p>
 </div>
 <div class="step"><p><span class="snum">3</span> Next, Select the netcapture2.pcap file and select Open. If you don't see the netcapture2.pcap file, scroll the horizontal bar to the right side, until you see netcapture2.pcap on the top.</p>

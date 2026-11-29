@@ -337,7 +337,7 @@ html[data-present="on"][data-pm-index="0"] .container > .callout{display:block!i
 </div>
 <div class="step"><p><span class="snum">5</span> Notice the prompt changes. Enter the command below to add a new group named HR.</p>
 <div class="code-block"><span class="pr">root@ubuntusrv:/home/sysadmin#</span> groupadd HR</div>
-</div>
+<div class="shot-mark"><span class="cam">📸</span><span><b>Screenshot for your report:</b> <span class="shot">Group made.</span> the HR group created.</span></div></div>
 <div class="step"><p><span class="snum">6</span> Verify the new group is added to the group file list. Scroll down to the bottom of the list to see the newly added group.</p>
 <div class="code-block"><span class="pr">root@ubuntusrv:/home/sysadmin#</span> cat /etc/group</div>
 <div class="callout tip"><span class="tag">[NOTE]</span> The new group HR will be added to the bottom of the /etc/group file with a group ID. Your group ID maybe different from the screenshot.</div>
@@ -367,14 +367,13 @@ e.      Type Y for yes and press Enter</div>
 </div>
 <div class="step"><p><span class="snum">11</span> Verify the newly created users in the passwd file. Scroll towards the bottom of the list to locate the new user accounts.</p>
 <div class="code-block"><span class="pr">root@ubuntusrv:/home/sysadmin#</span> cat /etc/passwd</div>
-<div class="shot-mark"><span class="cam">📸</span><span><b>Screenshot for your report:</b> <span class="shot">Users made.</span> jenny and joe in <code class='inl'>/etc/passwd</code>.</span></div>
 </div>
 <div class="step"><p><span class="snum">12</span> View the newly created users in the shadow file. Scroll towards the bottom of the list to locate the new user accounts.</p>
 <div class="code-block"><span class="pr">root@ubuntusrv:/home/sysadmin#</span> cat /etc/shadow</div>
 </div>
 <div class="step"><p><span class="snum">13</span> Verify the users are in the HR group using the following command:</p>
 <div class="code-block"><span class="pr">root@ubuntusrv:/home/systemadmin#</span> groups jenny joe</div>
-</div>
+<div class="shot-mark"><span class="cam">📸</span><span><b>Screenshot for your report:</b> <span class="shot">Users made.</span> jenny and joe in <code class='inl'>/etc/passwd</code>.</span></div></div>
 <div class="step"><p><span class="snum">14</span> Leave the UbuntuSRV window open to continue with the next task.</p>
 </div>
 </div>
@@ -385,8 +384,6 @@ e.      Type Y for yes and press Enter</div>
 </div>
 <div class="step"><p><span class="snum">2</span> At the login prompt screen, type jenny and press Enter. When prompted for the password, type secure and press Enter.</p>
 <div class="code-block"><span class="pr">jenny@ubuntusrv:~$</span> </div>
-<div class="shot-mark"><span class="cam">📸</span><span><b>Screenshot for your report:</b> <span class="shot">Your takeaway.</span> a one-line note translating 764 to rwxrw-r-- and naming the principle (least privilege).</span></div>
-<div class="shot-mark"><span class="cam">📸</span><span><b>Screenshot for your report:</b> <span class="shot">Enforced.</span> a permission-denied result (jenny into joe's home).</span></div>
 <div class="callout tip"><span class="tag">[NOTE]</span> Since we are not logged in as the root (superuser), we are presented with the dollar sign ($) instead of the (#).</div>
 </div>
 <div class="step"><p><span class="snum">3</span> Identify the current working directory by entering the command below.</p>
@@ -422,7 +419,7 @@ e.      Type Y for yes and press Enter</div>
 </div>
 <div class="step"><p><span class="snum">13</span> Change the "other" permission on Joe's folder by making it non-executable.</p>
 <div class="code-block"><span class="pr">root@ubuntusrv:/home#</span> chmod o-x joe</div>
-</div>
+<div class="shot-mark"><span class="cam">📸</span><span><b>Screenshot for your report:</b> <span class="shot">Symbolic.</span> a <code class='inl'>chmod u+rwx</code> / <code class='inl'>g-rwx</code> change.</span></div></div>
 <div class="step"><p><span class="snum">14</span> List the directories once more with their respective permissions.</p>
 <div class="callout tip"><span class="tag">[NOTE]</span> Notice now that there are two dashes in the "others" field for Joe's folder.</div>
 </div>
@@ -430,7 +427,6 @@ e.      Type Y for yes and press Enter</div>
 </div>
 <div class="step"><p><span class="snum">16</span> Now that we switched to Jenny's Terminal session, attempt to go into Joe's folder once more.</p>
 <div class="code-block"><span class="pr">jenny@ubuntusrv:/home$</span> cd joe</div>
-<div class="shot-mark"><span class="cam">📸</span><span><b>Screenshot for your report:</b> <span class="shot">Symbolic.</span> a <code class='inl'>chmod u+rwx</code> / <code class='inl'>g-rwx</code> change.</span></div>
 <div class="callout tip"><span class="tag">[NOTE]</span> Notice that we do not have the permissions to do so.</div>
 <p class="why">The chart below shows examples of other ways the chmod command can be used</p>
 <p class="why">chmod command Results</p>
@@ -457,15 +453,13 @@ e.      Type Y for yes and press Enter</div>
 </div>
 <div class="step"><p><span class="snum">4</span> List all directories and their permissions in the current working directory.</p>
 <div class="code-block"><span class="pr">joe@ubuntusrv:/home$</span> ls -l</div>
-<div class="shot-mark"><span class="cam">📸</span><span><b>Screenshot for your report:</b> <span class="shot">Absolute.</span> a <code class='inl'>chmod 764</code> with <code class='inl'>ls -l</code> showing rwxrw-r--.</span></div>
 <div class="callout tip"><span class="tag">[NOTE]</span> Notice that Joe's folder is set so that "others" are not able to access the folder. The other way of assigning permissions besides using symbolic permissions is the use of absolute permissions. Absolute permissions use a three-digit octal number to represent the permissions for owner, group and other. The table below outlines each absolute value and its corresponding permissions: Number Permissions 7 Read, Write and Execute 6 Read and Write 5 Read and Execute 4 Read 3 Write and Execute 2 Write 1 Execute 0 None By typing the command, chmod 764 &lt;examplefile&gt, the examplefile will be assigned the follow permissions:  The user will get Read, Write and Execute permissions  The group will get Read and Write permissions  Others will get Read Access Breakdown of how 764 represents these permissions: Digit Binary Equivalent Permission 1-Read 7 (user) 111 1-Write 1-Execute 1-Read 6 (group) 110 1-Write 0-No Execute 1-Read 4 (others) 100 0-No Write 0-No Execute</div>
 </div>
 <div class="step"><p><span class="snum">5</span> Modify the "others" field for Joe's folder so that others will be able to read and execute but not write while still maintaining the "user" field to read, write, and execute.</p>
 <div class="code-block"><span class="pr">joe@ubuntusrv:/home$</span> chmod 705 joe</div>
-</div>
+<div class="shot-mark"><span class="cam">📸</span><span><b>Screenshot for your report:</b> <span class="shot">Absolute.</span> a <code class='inl'>chmod 764</code> with <code class='inl'>ls -l</code> showing rwxrw-r--.</span></div></div>
 <div class="step"><p><span class="snum">6</span> List the file permissions of the current directory to see that the absolute changes were made.</p>
 <div class="code-block"><span class="pr">joe@ubuntusrv:/home$</span> ls -l</div>
-<div class="shot-mark"><span class="cam">📸</span><span><b>Screenshot for your report:</b> <span class="shot">Group made.</span> the HR group created.</span></div>
 </div>
 <div class="step"><p><span class="snum">7</span> Navigate to the /home/joe directory.</p>
 <div class="code-block"><span class="pr">joe@ubuntusrv:/home$</span> cd joe</div>
@@ -485,11 +479,11 @@ e.      Type Y for yes and press Enter</div>
 </div>
 <div class="step"><p><span class="snum">13</span> Change to the /home/joe directory.</p>
 <div class="code-block"><span class="pr">jenny@ubuntusrv:/home$</span> cd joe</div>
-</div>
+<div class="shot-mark"><span class="cam">📸</span><span><b>Screenshot for your report:</b> <span class="shot">Enforced.</span> a permission-denied result (jenny into joe's home).</span></div></div>
 <div class="step"><p><span class="snum">14</span> List all files in the current directory.</p>
 <div class="code-block"><span class="pr">jenny@ubuntusrv:/home/joe$</span> ls -l</div>
 <div class="callout tip"><span class="tag">[NOTE]</span> Notice that you can navigate into Joe's folder and list the files within the directory as another user. Notice you can see the test.txt file.</div>
-</div>
+<div class="shot-mark"><span class="cam">📸</span><span><b>Screenshot for your report:</b> <span class="shot">Your takeaway.</span> a one-line note translating 764 to rwxrw-r-- and naming the principle (least privilege).</span></div></div>
 <div class="step"><p><span class="snum">15</span> Attempt to create a file.</p>
 <div class="code-block"><span class="pr">jenny@ubuntusrv:/home/joe$</span> touch jenny.txt</div>
 <div class="callout tip"><span class="tag">[NOTE]</span> Notice you do not have permission to create a file.</div>

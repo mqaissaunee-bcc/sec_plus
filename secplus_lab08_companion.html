@@ -370,7 +370,7 @@ html[data-present="on"][data-pm-index="0"] .container > .callout{display:block!i
 <div class="code-block"><span class="pr">kali@kali$</span> nmap -T4 -A -v 172.16.1.10</div>
 </div>
 <div class="step"><p><span class="snum">8</span> Once the scan is complete, it will say Nmap done… Stop the Wireshark capture by clicking the red square button.</p>
-</div>
+<div class="shot-mark"><span class="cam">📸</span><span><b>Screenshot for your report:</b> <span class="shot">Attack generated.</span> the nmap scan running (and captured in Wireshark).</span></div></div>
 <div class="step"><p><span class="snum">9</span> Click on File, then the Save As… option.</p>
 </div>
 <div class="step"><p><span class="snum">10</span> Type scan as the File name.</p>
@@ -405,12 +405,10 @@ html[data-present="on"][data-pm-index="0"] .container > .callout{display:block!i
 <div class="step"><p><span class="snum">9</span> Now, click Applications again, and then System Tools, then click Terminal to start a terminal window.</p>
 </div>
 <div class="step"><p><span class="snum">10</span> We will first check the status of the services required for this lab. In the Terminal window, type sudo so-status. When prompted for a password, type NDGlabpass123!. Then, the command will run and check all services. The result should show OK on all of them. If not, wait a couple of minutes and check again. The status of OK is critical to this lab; you will want to wait until all of them indicate OK.</p>
-<div class="shot-mark"><span class="cam">📸</span><span><b>Screenshot for your report:</b> <span class="shot">Sensor healthy.</span> <code class='inl'>so-status</code> with modules OK.</span></div>
-</div>
+<div class="shot-mark"><span class="cam">📸</span><span><b>Screenshot for your report:</b> <span class="shot">Sensor healthy.</span> <code class='inl'>so-status</code> with modules OK.</span></div></div>
 <div class="step"><p><span class="snum">11</span> Next, we can import the pcap file to SecOnion. Type the following command; if prompted for a password, enter NDGlabpass123!. When the import completes, it will say that the events will take 30 seconds or more to appear in Hunt. We'll wait a little bit here.</p>
 <div class="code-block"><span class="pr">[sysadmin@seconion ~]$</span> sudo so-import-pcap ~/Downloads/scan.pcap</div>
-<div class="shot-mark"><span class="cam">📸</span><span><b>Screenshot for your report:</b> <span class="shot">Pcap imported.</span> <code class='inl'>so-import-pcap</code> completing.</span></div>
-</div>
+<div class="shot-mark"><span class="cam">📸</span><span><b>Screenshot for your report:</b> <span class="shot">Pcap imported.</span> <code class='inl'>so-import-pcap</code> completing.</span></div></div>
 <div class="step"><p><span class="snum">12</span> Leave the Terminal window open and proceed to the next section.</p>
 </div>
 </div>
@@ -430,7 +428,6 @@ html[data-present="on"][data-pm-index="0"] .container > .callout{display:block!i
 <div class="step"><p><span class="snum">6</span> On the Overview page, click the menu button at the top-left corner. Then, click on Alerts.</p>
 </div>
 <div class="step"><p><span class="snum">7</span> Once the import is complete, you'll see the top of the screen, indicating that 118 alerts were found. They are grouped by name and module, and you can adjust the time for the findings. The total number of alerts may vary slightly from what's shown in the screenshot.</p>
-<div class="shot-mark"><span class="cam">📸</span><span><b>Screenshot for your report:</b> <span class="shot">Alert found.</span> the nmap-scan alert in the Security Onion interface.</span></div>
 </div>
 <div class="step"><p><span class="snum">8</span> At the bottom half of the screen, in the list, the colored bell icon indicates the severity; however, please note that clicking on the icon will acknowledge the alert instead of opening the details of the alert. The blue triangle with an exclamation mark inside is the Escalate button. Clicking on it will raise the alert so that it can be added to a case. We will cover it in the following section. The third column in the list shows the number of alerts grouped by the rule name (fourth column) and module (fifth column). The last column shows the severity of the alert. You may need to hide the navigation pane on the left to see all the columns.</p>
 </div>
@@ -454,8 +451,7 @@ html[data-present="on"][data-pm-index="0"] .container > .callout{display:block!i
 <div class="step"><p><span class="snum">6</span> Feel free to switch on and off the toggles to see different views of the captured traffic.</p>
 </div>
 <div class="step"><p><span class="snum">7</span> If you are familiar with the Follow Stream on Wireshark, you may find this view also exists in the Security Onion PCAP module (click the first list toggle, then the HEX toggle).</p>
-<div class="shot-mark"><span class="cam">📸</span><span><b>Screenshot for your report:</b> <span class="shot">Attack generated.</span> the nmap scan running (and captured in Wireshark).</span></div>
-</div>
+<div class="shot-mark"><span class="cam">📸</span><span><b>Screenshot for your report:</b> <span class="shot">Alert found.</span> the nmap-scan alert in the Security Onion interface.</span></div></div>
 <div class="step"><p><span class="snum">8</span> Next, let's go back by clicking the Back button in the browser.</p>
 </div>
 <div class="step"><p><span class="snum">9</span> Once the page is loaded, left-click on the source.ip of 203.0.113.2 and select the Only option. This will filter the alerts to only show the ones that originated from the source IP of 203.0.113.2, which is our Kali VM.</p>
@@ -467,8 +463,7 @@ html[data-present="on"][data-pm-index="0"] .container > .callout{display:block!i
 <div class="step"><p><span class="snum">12</span> You will see the Hunt tool page. On this page, it will bring more details about this alert most of the time. Hunt is used to find similar events, track down malicious files, and observe malicious behaviors. We will not go into details about how to use Hunt in this lab.</p>
 </div>
 <div class="step"><p><span class="snum">13</span> Click the browser Back button again. Let's say that we need to escalate and create a case for the suspicious inbound activity and nmap scan alert. If you don't see the following selections, you may select another alert of your choice to proceed to the next steps. Click on the first blue triangle and then select + Escalate to new case.</p>
-<div class="shot-mark"><span class="cam">📸</span><span><b>Screenshot for your report:</b> <span class="shot">Case built.</span> the case with observables and tasks added.</span></div>
-</div>
+<div class="shot-mark"><span class="cam">📸</span><span><b>Screenshot for your report:</b> <span class="shot">Case built.</span> the case with observables and tasks added.</span></div></div>
 <div class="step"><p><span class="snum">14</span> Once added, it's going to prompt and say Escalated alert and removed from view.</p>
 </div>
 <div class="step"><p><span class="snum">15</span> Leave the window open to continue with the next task.</p>
@@ -478,8 +473,7 @@ html[data-present="on"][data-pm-index="0"] .container > .callout{display:block!i
 <div class="step"><p><span class="snum">1</span> View the Cases dashboard by navigating to the top-left corner, clicking the Menu button, then selecting the Cases menu option.</p>
 </div>
 <div class="step"><p><span class="snum">2</span> You should see the case list with the newly added cases.</p>
-<div class="shot-mark"><span class="cam">📸</span><span><b>Screenshot for your report:</b> <span class="shot">Case closed.</span> the closed case with its disposition.</span></div>
-</div>
+<div class="shot-mark"><span class="cam">📸</span><span><b>Screenshot for your report:</b> <span class="shot">Case closed.</span> the closed case with its disposition.</span></div></div>
 <div class="step"><p><span class="snum">3</span> Click on the right arrow next to the first case entry to view additional details related to the case. Review the information.</p>
 </div>
 <div class="step"><p><span class="snum">4</span> Click the View button for the case entry to view more action items.</p>
