@@ -171,6 +171,15 @@ a{color:var(--brand)}
 .svg-hot:hover .svg-box{stroke:var(--accent);stroke-width:2.5}
 .svg-hot:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 
+/* ---------- heat map (Risk Analysis Workshop) ---------- */
+.hm-cell{stroke:var(--line);stroke-width:1}
+.hm-low{fill:color-mix(in srgb,var(--ok) 30%,var(--card-2))}
+.hm-med{fill:color-mix(in srgb,var(--warn) 32%,var(--card-2))}
+.hm-high{fill:color-mix(in srgb,var(--danger) 28%,var(--card-2))}
+.hm-crit{fill:color-mix(in srgb,var(--danger) 55%,var(--card-2))}
+.hm-pin{fill:var(--bg-0);stroke:var(--text);stroke-width:2}
+.hm-pin-text{fill:var(--text);font-family:var(--mono);font-size:13px;font-weight:700}
+
 /* ---------- chips / toggles ---------- */
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .chip{font:inherit;font-size:.85rem;font-weight:600;min-height:40px;padding:8px 14px;
@@ -1198,6 +1207,347 @@ kbd{font-family:var(--mono);background:var(--card-2);border:1px solid var(--line
         Appetite is what you are willing to take; tolerance is what you can
         withstand. And RTO and RPO are targets set by the business, while MTTR and
         MTBF are measurements of what actually happens.
+      </div>
+    </section>
+
+    <section class="module-section" id="risk-workshop" data-icon="&#129517;" role="tabpanel"
+             aria-labelledby="tab-risk-workshop" tabindex="-1">
+      <h2 class="section-title">Risk Analysis Workshop</h2>
+
+      <div class="callout info">
+        <span class="tag">[BEFORE THE RISK REGISTER CHALLENGE]</span>
+        The previous sections gave you the pieces. This one joins them into the
+        sequence an analyst actually follows: name the risk, inventory the
+        assets, cost what can be costed, score what cannot, choose a response,
+        and fund a plan. Read it before you start the
+        <a href="https://sands-mvcc.github.io/lan153/activity10.html" target="_blank" rel="noopener">Risk
+        Register Challenge</a>, which scores your first attempt at each check.
+      </div>
+
+      <div class="subsection">
+        <h3>The vocabulary of a risk statement</h3>
+        <p>A risk is not a single thing; it is a sentence with several parts,
+        and each part has a name. Confusing a threat with a vulnerability is
+        the commonest slip, so learn them as a chain rather than a list.</p>
+        <table>
+          <thead><tr><th>Term</th><th>Meaning</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td>Asset</td><td>Anything of value the business needs - equipment, software, data, premises, people, reputation</td><td>The customer database</td></tr>
+            <tr><td>Threat</td><td>A malicious act or unexpected event that could damage an asset</td><td>Ransomware; a burst pipe</td></tr>
+            <tr><td><span class="term" data-term="threat agent">Threat agent</span></td><td>The person or group able to carry the threat out</td><td>A criminal gang; a careless contractor</td></tr>
+            <tr><td>Vulnerability</td><td>The weakness that lets a threat cause harm</td><td>An unpatched server</td></tr>
+            <tr><td>Exposure</td><td>The proportion of the asset lost if the risk materialises - what the exposure factor measures</td><td>30% of the asset's value</td></tr>
+            <tr><td>Impact</td><td>The damage or disruption an event causes</td><td>Two days without order processing</td></tr>
+            <tr><td>Risk</td><td>The probability of loss when a threat meets an asset</td><td>Likelihood and impact taken together</td></tr>
+            <tr><td><span class="term" data-term="countermeasure">Countermeasure</span></td><td>An action, device, procedure, or technique that reduces a threat or vulnerability. Another word for a control</td><td>Patching; offline backups</td></tr>
+          </tbody>
+        </table>
+        <p>Read as a chain: a <strong>threat agent</strong> uses a
+        <strong>threat</strong> to exploit a <strong>vulnerability</strong> in
+        an <strong>asset</strong>, causing an <strong>impact</strong>; a
+        <strong>countermeasure</strong> reduces the resulting
+        <strong>risk</strong>. The quickest test for threat against
+        vulnerability is to ask whose it is. The threat belongs to the outside
+        world. The vulnerability belongs to you.</p>
+      </div>
+
+      <div class="subsection">
+        <h3>The process in four steps</h3>
+        <p>Everything in this module fits one loop, and the loop has an order.</p>
+        <table>
+          <thead><tr><th>Step</th><th>What happens</th><th>Where this module covered it</th></tr></thead>
+          <tbody>
+            <tr><td>1. Frame</td><td>Identify the threats facing the organization: attacks, failed services, legal liability, damage to reputation</td><td>Identifying and Recording Risk</td></tr>
+            <tr><td>2. Assess</td><td>Analyse each risk for severity, in money (quantitative) or on a scale (qualitative)</td><td>Analysing Risk</td></tr>
+            <tr><td>3. Respond</td><td>Rank the risks, then avoid, mitigate, transfer, or accept each one</td><td>Strategies, Reporting, and Business Impact</td></tr>
+            <tr><td>4. Monitor</td><td>Review what was reduced and watch what was accepted, because some risk always remains</td><td>Key risk indicators and review dates</td></tr>
+          </tbody>
+        </table>
+        <p>Monitoring feeds back into framing as threats change, which is why
+        the register carries a review date and why continuous assessment was
+        the type to prefer.</p>
+      </div>
+
+      <div class="subsection">
+        <h3>Inventory first: tangible and intangible assets</h3>
+        <p>You cannot analyse what you have not listed. An asset register
+        sorts assets into two kinds, and the kind decides which analysis fits.</p>
+        <table>
+          <thead><tr><th></th><th>Tangible</th><th>Intangible</th></tr></thead>
+          <tbody>
+            <tr><td>What it is</td><td>Physical, with a purchase or replacement price</td><td>No physical form and no price tag</td></tr>
+            <tr><td>Examples</td><td>Servers, laptops, network hardware, buildings, stock</td><td>Reputation, customer trust, goodwill, intellectual property, money owed to you</td></tr>
+            <tr><td>Analysis that fits</td><td>Quantitative, where loss history exists</td><td>Qualitative, because a reliable figure is rarely available</td></tr>
+          </tbody>
+        </table>
+        <p><strong><span class="term" data-term="asset value">Asset value</span>
+        is the total cost of replacing the asset</strong>: what you would pay
+        again to be back where you started. Purchase price counts, and so do
+        installation, configuration, and licences. Revenue the asset helps
+        earn does not; that is impact, not value. Nor do costs that belong to
+        something else, such as an insurance premium or an unrelated utility
+        bill.</p>
+        <p>A warehouse label-printing server: £8,000 of hardware, £2,500 to
+        install and configure, £1,500 in software licences. AV is £12,000.
+        The warehouse ships £3 million of goods a year through it, and that
+        figure stays out of the sum.</p>
+      </div>
+
+      <div class="subsection">
+        <h3>Several threats, one asset: total ALE</h3>
+        <p>The earlier examples converted "once every N years" to an ARO.
+        Frequencies arrive in other forms, and all of them reduce to events
+        per year.</p>
+        <table>
+          <thead><tr><th>Frequency as stated</th><th>Conversion</th><th>ARO</th></tr></thead>
+          <tbody>
+            <tr><td>Once every 4 years</td><td>1 &divide; 4</td><td>0.25</td></tr>
+            <tr><td>Expected life of 30 months</td><td>12 &divide; 30</td><td>0.4</td></tr>
+            <tr><td>4 times a year</td><td>No conversion needed</td><td>4</td></tr>
+          </tbody>
+        </table>
+        <p>One asset usually faces several threats. Work each row separately,
+        then add the ALEs. Using the £12,000 label server:</p>
+        <table>
+          <thead><tr><th>Threat</th><th>EF</th><th>SLE = AV &times; EF</th><th>Frequency</th><th>ARO</th><th>ALE = SLE &times; ARO</th></tr></thead>
+          <tbody>
+            <tr><td>Disk failure</td><td>0.25</td><td>£3,000</td><td>Life of 30 months</td><td>0.4</td><td>£1,200</td></tr>
+            <tr><td>Malware infection</td><td>0.50</td><td>£6,000</td><td>Once every 4 years</td><td>0.25</td><td>£1,500</td></tr>
+            <tr><td>Theft</td><td>1.00</td><td>£12,000</td><td>Once every 20 years</td><td>0.05</td><td>£600</td></tr>
+            <tr><td>Overheating shutdown</td><td>0.05</td><td>£600</td><td>4 times a year</td><td>4</td><td>£2,400</td></tr>
+            <tr><td colspan="5"><strong>Total ALE</strong></td><td><strong>£5,700</strong></td></tr>
+          </tbody>
+        </table>
+        <p>Overheating has the smallest single loss and the largest annual
+        one. Frequent small losses can cost more per year than rare large
+        ones, which is exactly what intuition gets wrong.</p>
+      </div>
+
+      <div class="subsection">
+        <h3>What a countermeasure is worth</h3>
+        <p>Comparing a control's cost against the whole ALE assumes the
+        control removes the risk entirely. Most only reduce it, so the fuller
+        test compares before and after.</p>
+        <p><strong>Net annual value = ALE before &minus; ALE after &minus;
+        annual cost of the countermeasure.</strong> Positive, it earns its
+        place. Negative, it costs more than it saves, and accepting the risk
+        is the better decision.</p>
+        <table>
+          <thead><tr><th>Countermeasure</th><th>Effect</th><th>ALE before</th><th>ALE after</th><th>Annual cost</th><th>Net annual value</th></tr></thead>
+          <tbody>
+            <tr><td>Improved cooling</td><td>Overheating ARO falls from 4 to 0.5</td><td>£2,400</td><td>£600 &times; 0.5 = £300</td><td>£500</td><td><strong>+£1,600</strong> &mdash; implement</td></tr>
+            <tr><td>Locked server cage</td><td>Theft ARO falls from 0.05 to 0.01</td><td>£600</td><td>£12,000 &times; 0.01 = £120</td><td>£900</td><td><strong>&minus;£420</strong> &mdash; do not implement</td></tr>
+          </tbody>
+        </table>
+        <p>ALE after is the <em>same SLE</em> multiplied by the <em>new
+        ARO</em>. A countermeasure that changes how often something happens
+        does not change what one occurrence costs.</p>
+        <p>With a fixed budget and several candidates, the method is the same
+        one applied repeatedly. Work out each countermeasure's net value, drop
+        any that are negative, and fund the rest from the highest net value
+        down until the money runs out. Two limits apply: a countermeasure
+        cannot save more than the risk's current ALE, and two countermeasures
+        aimed at the same risk overlap, so the second buys less than its label
+        claims. Whatever is left unfunded has been accepted, and should be
+        written down as such.</p>
+      </div>
+
+      <div class="subsection">
+        <h3>Scoring what you cannot price: the heat map</h3>
+        <p>Qualitative analysis does not have to mean a bare "high, medium,
+        low". Most organizations define a numbered scale for probability and
+        another for impact, multiply the two, and plot the result on a grid
+        called a <span class="term" data-term="heat map">heat map</span> or
+        risk matrix. <strong>Risk score = probability &times; impact.</strong></p>
+        <table>
+          <thead><tr><th>Rating</th><th>Probability</th><th>Impact</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Rare - less than once in 20 years</td><td>Negligible - no disruption, nothing exposed</td></tr>
+            <tr><td>2</td><td>Unlikely - once in 5 to 20 years</td><td>Minor - internal inconvenience for a few hours</td></tr>
+            <tr><td>3</td><td>Possible - once in 1 to 5 years</td><td>Moderate - customers delayed for up to a day</td></tr>
+            <tr><td>4</td><td>Likely - 1 to 3 times a year</td><td>Major - service down for days, or a reportable data exposure</td></tr>
+            <tr><td>5</td><td>Almost certain - more than 3 times a year</td><td>Severe - down for more than a week, or exposure on a large scale</td></tr>
+          </tbody>
+        </table>
+        <p>These scales are an example. Every organization writes its own,
+        and the wording differs, so rate against the definitions you are
+        given and not the ones you remember. Four events scored on the scales
+        above:</p>
+        <table>
+          <thead><tr><th></th><th>Event</th><th>Probability</th><th>Impact</th><th>Score</th><th>Band</th></tr></thead>
+          <tbody>
+            <tr><td>A</td><td>Visitor badges lost about five times a year; each is cancelled in minutes</td><td>5</td><td>1</td><td>5</td><td>Medium</td></tr>
+            <tr><td>B</td><td>Payroll supplier outage about once in three years; staff are paid a day late</td><td>3</td><td>3</td><td>9</td><td>Medium</td></tr>
+            <tr><td>C</td><td>Server-room fire, estimated once in 40 years; weeks to rebuild</td><td>1</td><td>5</td><td>5</td><td>Medium</td></tr>
+            <tr><td>D</td><td>Customer records emailed to the wrong recipient about twice a year; each case must be reported to the regulator</td><td>4</td><td>4</td><td>16</td><td>Critical</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure class="figure">
+        <svg viewBox="0 0 700 329" role="img" aria-labelledby="hmTitle hmDesc">
+          <title id="hmTitle">A five by five risk heat map</title>
+          <desc id="hmDesc">A grid with probability from 1 Rare to 5 Almost certain on the vertical axis and impact from 1 Negligible to 5 Severe on the horizontal axis. Each cell shows probability multiplied by impact. Scores 1 to 4 are Low, 5 to 9 Medium, 10 to 14 High, and 15 to 25 Critical. Event A sits at probability 5, impact 1, score 5. Event B at probability 3, impact 3, score 9. Event C at probability 1, impact 5, score 5. Event D at probability 4, impact 4, score 16, the only one in the Critical band.</desc>
+          <text x="140" y="42" text-anchor="end" class="svg-sub">5 &middot; Almost certain</text>
+          <rect x="150" y="16" width="102" height="42" rx="6" class="hm-cell hm-med"/>
+          <text x="242" y="43" text-anchor="end" class="svg-label">5</text>
+          <circle cx="172" cy="37" r="13" class="hm-pin"/>
+          <text x="172" y="42" text-anchor="middle" class="hm-pin-text">A</text>
+          <rect x="258" y="16" width="102" height="42" rx="6" class="hm-cell hm-high"/>
+          <text x="350" y="43" text-anchor="end" class="svg-label">10</text>
+          <rect x="366" y="16" width="102" height="42" rx="6" class="hm-cell hm-crit"/>
+          <text x="458" y="43" text-anchor="end" class="svg-label">15</text>
+          <rect x="474" y="16" width="102" height="42" rx="6" class="hm-cell hm-crit"/>
+          <text x="566" y="43" text-anchor="end" class="svg-label">20</text>
+          <rect x="582" y="16" width="102" height="42" rx="6" class="hm-cell hm-crit"/>
+          <text x="674" y="43" text-anchor="end" class="svg-label">25</text>
+          <text x="140" y="89" text-anchor="end" class="svg-sub">4 &middot; Likely</text>
+          <rect x="150" y="63" width="102" height="42" rx="6" class="hm-cell hm-low"/>
+          <text x="242" y="90" text-anchor="end" class="svg-label">4</text>
+          <rect x="258" y="63" width="102" height="42" rx="6" class="hm-cell hm-med"/>
+          <text x="350" y="90" text-anchor="end" class="svg-label">8</text>
+          <rect x="366" y="63" width="102" height="42" rx="6" class="hm-cell hm-high"/>
+          <text x="458" y="90" text-anchor="end" class="svg-label">12</text>
+          <rect x="474" y="63" width="102" height="42" rx="6" class="hm-cell hm-crit"/>
+          <text x="566" y="90" text-anchor="end" class="svg-label">16</text>
+          <circle cx="496" cy="84" r="13" class="hm-pin"/>
+          <text x="496" y="89" text-anchor="middle" class="hm-pin-text">D</text>
+          <rect x="582" y="63" width="102" height="42" rx="6" class="hm-cell hm-crit"/>
+          <text x="674" y="90" text-anchor="end" class="svg-label">20</text>
+          <text x="140" y="136" text-anchor="end" class="svg-sub">3 &middot; Possible</text>
+          <rect x="150" y="110" width="102" height="42" rx="6" class="hm-cell hm-low"/>
+          <text x="242" y="137" text-anchor="end" class="svg-label">3</text>
+          <rect x="258" y="110" width="102" height="42" rx="6" class="hm-cell hm-med"/>
+          <text x="350" y="137" text-anchor="end" class="svg-label">6</text>
+          <rect x="366" y="110" width="102" height="42" rx="6" class="hm-cell hm-med"/>
+          <text x="458" y="137" text-anchor="end" class="svg-label">9</text>
+          <circle cx="388" cy="131" r="13" class="hm-pin"/>
+          <text x="388" y="136" text-anchor="middle" class="hm-pin-text">B</text>
+          <rect x="474" y="110" width="102" height="42" rx="6" class="hm-cell hm-high"/>
+          <text x="566" y="137" text-anchor="end" class="svg-label">12</text>
+          <rect x="582" y="110" width="102" height="42" rx="6" class="hm-cell hm-crit"/>
+          <text x="674" y="137" text-anchor="end" class="svg-label">15</text>
+          <text x="140" y="183" text-anchor="end" class="svg-sub">2 &middot; Unlikely</text>
+          <rect x="150" y="157" width="102" height="42" rx="6" class="hm-cell hm-low"/>
+          <text x="242" y="184" text-anchor="end" class="svg-label">2</text>
+          <rect x="258" y="157" width="102" height="42" rx="6" class="hm-cell hm-low"/>
+          <text x="350" y="184" text-anchor="end" class="svg-label">4</text>
+          <rect x="366" y="157" width="102" height="42" rx="6" class="hm-cell hm-med"/>
+          <text x="458" y="184" text-anchor="end" class="svg-label">6</text>
+          <rect x="474" y="157" width="102" height="42" rx="6" class="hm-cell hm-med"/>
+          <text x="566" y="184" text-anchor="end" class="svg-label">8</text>
+          <rect x="582" y="157" width="102" height="42" rx="6" class="hm-cell hm-high"/>
+          <text x="674" y="184" text-anchor="end" class="svg-label">10</text>
+          <text x="140" y="230" text-anchor="end" class="svg-sub">1 &middot; Rare</text>
+          <rect x="150" y="204" width="102" height="42" rx="6" class="hm-cell hm-low"/>
+          <text x="242" y="231" text-anchor="end" class="svg-label">1</text>
+          <rect x="258" y="204" width="102" height="42" rx="6" class="hm-cell hm-low"/>
+          <text x="350" y="231" text-anchor="end" class="svg-label">2</text>
+          <rect x="366" y="204" width="102" height="42" rx="6" class="hm-cell hm-low"/>
+          <text x="458" y="231" text-anchor="end" class="svg-label">3</text>
+          <rect x="474" y="204" width="102" height="42" rx="6" class="hm-cell hm-low"/>
+          <text x="566" y="231" text-anchor="end" class="svg-label">4</text>
+          <rect x="582" y="204" width="102" height="42" rx="6" class="hm-cell hm-med"/>
+          <text x="674" y="231" text-anchor="end" class="svg-label">5</text>
+          <circle cx="604" cy="225" r="13" class="hm-pin"/>
+          <text x="604" y="230" text-anchor="middle" class="hm-pin-text">C</text>
+          <text x="201" y="265" text-anchor="middle" class="svg-sub">1 &middot; Negligible</text>
+          <text x="309" y="265" text-anchor="middle" class="svg-sub">2 &middot; Minor</text>
+          <text x="417" y="265" text-anchor="middle" class="svg-sub">3 &middot; Moderate</text>
+          <text x="525" y="265" text-anchor="middle" class="svg-sub">4 &middot; Major</text>
+          <text x="633" y="265" text-anchor="middle" class="svg-sub">5 &middot; Severe</text>
+          <text x="420" y="285" text-anchor="middle" class="svg-mono">IMPACT &rarr;</text>
+          <text x="14" y="28" class="svg-mono">PROBABILITY &uarr;</text>
+          <rect x="150" y="301" width="22" height="16" rx="4" class="hm-cell hm-low"/>
+          <text x="179" y="314" class="svg-sub">Low 1&ndash;4</text>
+          <rect x="285" y="301" width="22" height="16" rx="4" class="hm-cell hm-med"/>
+          <text x="314" y="314" class="svg-sub">Medium 5&ndash;9</text>
+          <rect x="420" y="301" width="22" height="16" rx="4" class="hm-cell hm-high"/>
+          <text x="449" y="314" class="svg-sub">High 10&ndash;14</text>
+          <rect x="555" y="301" width="22" height="16" rx="4" class="hm-cell hm-crit"/>
+          <text x="584" y="314" class="svg-sub">Critical 15&ndash;25</text>
+        </svg>
+        <figcaption>The fire is the frightening one and the misdirected email is the dangerous one. Treat by score, not by drama.</figcaption>
+      </figure>
+
+      <div class="analogy">
+        <p class="analogy__tag"><span aria-hidden="true">&#127777;</span> Think of it like&hellip;</p>
+        <p class="analogy__title">Triage at an emergency department</p>
+        <p>A triage nurse does not cost each patient's injuries in pounds.
+        They ask two quick questions - how bad, and how urgent - and assign a
+        colour. The colours exist so that the person bleeding quietly in the
+        corner is seen before the person shouting about a sprained wrist.</p>
+        <p>A heat map does the same job for risks, and reading one takes the
+        same discipline: go by the colour the scales produced, not by which
+        risk makes the most noise.</p>
+        <p class="analogy__limit"><strong>Where it breaks down:</strong> a
+        triage colour rests on an examination. A score of 16 rests on two
+        judgements multiplied together, and 4 &times; 4 is not twice as bad
+        as 2 &times; 4 in any measurable sense. The scores rank; they do not
+        measure.</p>
+      </div>
+
+      <div class="subsection">
+        <h3>Practice: rate and band the event</h3>
+        <p>Use the example scales above.</p>
+        <div class="classifier" data-classifier="heat"></div>
+      </div>
+
+      <div class="subsection">
+        <h3>Control functions, revisited</h3>
+        <p>Mitigation means adding controls, and Module 1 sorted controls by
+        what they do. The question to ask of any control is whether it stops,
+        discourages, finds, fixes, substitutes, or instructs.</p>
+        <table>
+          <thead><tr><th>Function</th><th>What it does</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td>Preventive</td><td>Stops the event from occurring</td><td>A firewall rule blocking inbound traffic</td></tr>
+            <tr><td>Deterrent</td><td>Discourages the attempt without blocking it</td><td>A warning banner; visible cameras</td></tr>
+            <tr><td>Detective</td><td>Identifies that it is happening or has happened</td><td>An alert on unusual record access</td></tr>
+            <tr><td>Corrective</td><td>Fixes the affected system once the event is found</td><td>Quarantining and removing malware</td></tr>
+            <tr><td>Compensating</td><td>Substitutes when the required control is not feasible</td><td>Isolating a device that cannot take MFA</td></tr>
+            <tr><td>Directive</td><td>Instructs or mandates behaviour</td><td>An acceptable use policy</td></tr>
+          </tbody>
+        </table>
+        <div class="callout warn">
+          <span class="tag">[ONE MORE YOU WILL MEET]</span>
+          Some sources, including the Risk Register Challenge, list a seventh
+          function: <strong>recovery</strong>, which restores operations and
+          data after a loss, such as rebuilding from backups. Where both
+          appear as options, corrective fixes the affected system and recovery
+          brings the service back. The Security+ objectives list six
+          functions and treat restoring state as part of corrective, as
+          Module 1 did.
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>Negligence, due care, and due diligence</h3>
+        <p>How much an organization did about a known risk matters legally
+        after something goes wrong. The activity asks you to place a response
+        on a three-step ladder.</p>
+        <table>
+          <thead><tr><th>Level</th><th>What was done</th><th>Laptops issued to field staff</th></tr></thead>
+          <tbody>
+            <tr><td>Negligence</td><td>Nothing. The risk was known and no action or control addressed it</td><td>Handed out with no encryption, no insurance, and no policy</td></tr>
+            <tr><td><span class="term" data-term="due care">Due care</span></td><td>Reasonable steps were taken, though the outcome still depends on people following them</td><td>A policy requires encryption and staff are trained to use it</td></tr>
+            <tr><td><span class="term" data-term="due diligence">Due diligence</span></td><td>Several controls work together so that protection does not rest on any one person remembering</td><td>Encryption is enforced automatically and the devices are insured</td></tr>
+          </tbody>
+        </table>
+        <div class="callout warn">
+          <span class="tag">[EXAM]</span>
+          Module 12 defines this pair more precisely for the exam: due
+          diligence is the <em>investigation</em> before a decision or
+          relationship, and due care is the <em>ongoing reasonable
+          prudence</em> afterwards. The ladder above is the framing the
+          activity uses. In both, negligence is the absence of the care a
+          reasonable organization would have taken.
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>Practice: how much care was taken?</h3>
+        <div class="classifier" data-classifier="care"></div>
       </div>
     </section>
 
@@ -2585,6 +2935,12 @@ kbd{font-family:var(--mono);background:var(--card-2);border:1px solid var(--line
   "use strict";
 
   window.GLOSSARY = {
+    "asset value": "The total cost of replacing an asset: purchase, installation, configuration, and licences. Revenue the asset earns is impact, not value.",
+    "threat agent": "The person or group that carries out a threat, or has the power to. The threat is the act; the agent is who performs it.",
+    "countermeasure": "An action, device, procedure, or technique that reduces a threat or vulnerability. Another word for a control.",
+    "heat map": "A grid plotting probability against impact, also called a risk matrix. Each cell's score is probability multiplied by impact, grouped into bands such as low, medium, high, and critical.",
+    "due care": "Taking the reasonable steps a prudent organization would take about a known risk, and continuing to take them. Module 12 covers the precise exam definition.",
+    "due diligence": "Investigating a risk properly and putting layered controls in place so protection does not rest on one person. Module 12 covers the precise exam definition.",
     "policy": "A mandatory document stating intent and assigning responsibility. States what must be true, without specifying a measurable threshold.",
     "standard": "A mandatory document specifying the measurable requirement you can audit against - the threshold a policy implies.",
     "procedure": "A mandatory step-by-step method for carrying out a task. Playbooks are procedures for specific incident scenarios.",
@@ -2692,6 +3048,64 @@ kbd{font-family:var(--mono);background:var(--card-2);border:1px solid var(--line
   window.MODULE_ACTIONS = {};
 
   window.CLASSIFIERS = {
+    heat: {
+      axes: [
+        { name: "p", label: "Probability", options: ["1 Rare", "2 Unlikely", "3 Possible", "4 Likely", "5 Almost certain"] },
+        { name: "i", label: "Impact", options: ["1 Negligible", "2 Minor", "3 Moderate", "4 Major", "5 Severe"] },
+        { name: "band", label: "Band", options: ["Low 1-4", "Medium 5-9", "High 10-14", "Critical 15-25"] }
+      ],
+      items: [
+        { scenario: "The office printer jams roughly once a week. Staff walk to the printer on the next floor and nothing else is affected.",
+          answers: { p: "5 Almost certain", i: "1 Negligible", band: "Medium 5-9" },
+          explain: "More than three times a year is 5. No disruption is 1. Score 5 - Medium, though only just: a near-certain nuisance still outranks a Low." },
+        { scenario: "The booking website was defaced once in the last four years. It was taken offline and customers could not book for most of a day.",
+          answers: { p: "3 Possible", i: "3 Moderate", band: "Medium 5-9" },
+          explain: "Once in 1 to 5 years is 3. Customers delayed for up to a day is 3. Score 9, the top of Medium." },
+        { scenario: "An earthquake severe enough to destroy the data centre is estimated at once in 200 years. Recovery would take over a month.",
+          answers: { p: "1 Rare", i: "5 Severe", band: "Medium 5-9" },
+          explain: "Less than once in 20 years is 1. Down for more than a week is 5. Score 5. Catastrophic impact alone does not make a risk critical." },
+        { scenario: "A shared administrator password is found written on a whiteboard about twice a year. Each time, systems must be taken down for two days while credentials are rotated.",
+          answers: { p: "4 Likely", i: "4 Major", band: "Critical 15-25" },
+          explain: "One to three times a year is 4. Service down for days is 4. Score 16 - Critical, and far less dramatic than the earthquake." },
+        { scenario: "A supplier's delivery system fails about once every ten years. Deliveries stop for three days when it does.",
+          answers: { p: "2 Unlikely", i: "4 Major", band: "Medium 5-9" },
+          explain: "Once in 5 to 20 years is 2. Down for days is 4. Score 8 - Medium." },
+        { scenario: "A staff newsletter is sent to the wrong internal mailing list about once every seven years. Nobody outside the organization sees it.",
+          answers: { p: "2 Unlikely", i: "2 Minor", band: "Low 1-4" },
+          explain: "Once in 5 to 20 years is 2. An internal inconvenience is 2. Score 4 - Low, and a reasonable candidate for acceptance." },
+        { scenario: "Phishing emails lead to a compromised mailbox about once a year. Each incident exposes customer correspondence and must be reported to the regulator.",
+          answers: { p: "4 Likely", i: "4 Major", band: "Critical 15-25" },
+          explain: "One to three times a year is 4. A reportable exposure is 4. Score 16 - Critical." },
+        { scenario: "A power cut long enough to exhaust the UPS happens about once every two years. Systems are down for three days while they are restarted and checked.",
+          answers: { p: "3 Possible", i: "4 Major", band: "High 10-14" },
+          explain: "Once in 1 to 5 years is 3. Down for days is 4. Score 12 - High." }
+      ]
+    },
+    care: {
+      axes: [
+        { name: "level", label: "Level of care", options: ["Negligence", "Due care", "Due diligence"] }
+      ],
+      items: [
+        { scenario: "A firm lets staff take customer files home on personal USB drives. Management knows, and has issued no guidance and no encrypted drives.",
+          answers: { level: "Negligence" },
+          explain: "The risk is known and nothing addresses it. No action and no control is the mark of negligence." },
+        { scenario: "A written policy requires staff to lock their screens when leaving a desk, and every new starter is trained on it.",
+          answers: { level: "Due care" },
+          explain: "Reasonable steps, though the protection still depends on each person remembering. That dependence on behaviour is what keeps it at due care." },
+        { scenario: "Screens lock automatically after two minutes, enforced centrally, and door badges log who was in the room.",
+          answers: { level: "Due diligence" },
+          explain: "Layered controls that work whether or not anyone remembers. Protection no longer rests on one person's habits." },
+        { scenario: "Backups are taken nightly by an automated job, copied off-site, and restored in a test every quarter.",
+          answers: { level: "Due diligence" },
+          explain: "Several controls working together - automation, a second location, and verification. Compare the untested backup from Module 7." },
+        { scenario: "An administrator is asked to remember to copy the finance share to an external disk each Friday, and usually does.",
+          answers: { level: "Due care" },
+          explain: "A reasonable step, entirely dependent on one person. 'Usually' is the word to notice." },
+        { scenario: "A server holding customer records has never been backed up. The IT manager raised it two years ago and no decision was recorded.",
+          answers: { level: "Negligence" },
+          explain: "Known, and unaddressed. Note that this is not acceptance: acceptance is a recorded decision with a named owner. Silence is not a decision." }
+      ]
+    },
     risk: {
       axes: [
         { name: "type", label: "Document or concept type", options: ["Policy", "Standard", "Procedure", "Guideline", "Risk appetite", "Risk tolerance"] },
