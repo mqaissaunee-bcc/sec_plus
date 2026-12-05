@@ -916,7 +916,7 @@ kbd{font-family:var(--mono);background:var(--card-2);border:1px solid var(--line
         justify the effort. The exam's concern is that you know which is which and
         what each is for.</p>
         <p>The caution about quantitative analysis is worth taking seriously. A
-        calculation producing £847,500 looks authoritative, and if the frequency
+        calculation producing $847,500 looks authoritative, and if the frequency
         input was a guess, the output is that guess with decimal places. The
         confidence a number projects is not evidence about the number.</p>
       </div>
@@ -939,8 +939,8 @@ kbd{font-family:var(--mono);background:var(--card-2);border:1px solid var(--line
         every four years is 0.25. This is where arithmetic slips happen under exam
         pressure, so read the frequency carefully before converting.</p>
         <p>The purpose of ALE is comparison against control cost. If a risk
-        carries an ALE of £40,000 and a control costing £15,000 a year would
-        eliminate it, the control is justified. If the control costs £90,000, it
+        carries an ALE of $40,000 and a control costing $15,000 a year would
+        eliminate it, the control is justified. If the control costs $90,000, it
         is not - and spending it anyway is a worse decision than accepting the
         risk, however uncomfortable that sounds.</p>
       </div>
@@ -983,16 +983,16 @@ kbd{font-family:var(--mono);background:var(--card-2);border:1px solid var(--line
       <div class="analogy">
         <p class="analogy__tag"><span aria-hidden="true">&#127754;</span> Think of it like&hellip;</p>
         <p class="analogy__title">Costing a flood</p>
-        <p>Your ground floor and its contents are worth £200,000. A flood ruins
+        <p>Your ground floor and its contents are worth $200,000. A flood ruins
         about a quarter of that - the <strong>exposure factor</strong> is 0.25 -
-        so one flood costs £50,000. That is the <strong>single loss
+        so one flood costs $50,000. That is the <strong>single loss
         expectancy</strong>.</p>
         <p>Historically the river floods roughly once every ten years, so the
         <strong>annualised rate of occurrence</strong> is 0.1. Multiply, and
-        flooding costs you £5,000 a year on average - the <strong>annualised loss
+        flooding costs you $5,000 a year on average - the <strong>annualised loss
         expectancy</strong>.</p>
-        <p>Now the decision is answerable. A £2,000-a-year flood barrier is worth
-        it. A £12,000-a-year one is not, and the fact that flooding feels
+        <p>Now the decision is answerable. A $2,000-a-year flood barrier is worth
+        it. A $12,000-a-year one is not, and the fact that flooding feels
         frightening does not change the arithmetic.</p>
       </div>
 
@@ -1005,7 +1005,7 @@ kbd{font-family:var(--mono);background:var(--card-2);border:1px solid var(--line
         <div class="terminal" id="demo-ale" aria-live="polite" aria-label="Risk calculation output"></div>
       </div>
 
-<div class="analogy"><p class="analogy__tag"><span aria-hidden="true">⚖️</span> Think of it like…</p><p class="analogy__title">Two ways to be told a number</p><p>A surveyor saying 'the roof is in poor condition' and one saying '£18,000 to replace, likely needed within three years' have told you about the same roof. Only the second lets you compare it against the kitchen, the boiler, and what you actually have.</p><p>That is qualitative against quantitative. The first is quick and adequate for triage; the second is what you need when two things are competing for the same money.</p><p class="analogy__limit"><strong>Where it breaks down:</strong> a surveyor's estimate rests on inspection. A frequency figure often rests on a guess - and £847,500 looks equally authoritative either way, which is the trap.</p></div>
+<div class="analogy"><p class="analogy__tag"><span aria-hidden="true">⚖️</span> Think of it like…</p><p class="analogy__title">Two ways to be told a number</p><p>A surveyor saying 'the roof is in poor condition' and one saying '$18,000 to replace, likely needed within three years' have told you about the same roof. Only the second lets you compare it against the kitchen, the boiler, and what you actually have.</p><p>That is qualitative against quantitative. The first is quick and adequate for triage; the second is what you need when two things are competing for the same money.</p><p class="analogy__limit"><strong>Where it breaks down:</strong> a surveyor's estimate rests on inspection. A frequency figure often rests on a guess - and $847,500 looks equally authoritative either way, which is the trap.</p></div>
 
       <div class="subsection">
         <h3>Probability, likelihood, and impact</h3>
@@ -1287,9 +1287,9 @@ kbd{font-family:var(--mono);background:var(--card-2);border:1px solid var(--line
         earn does not; that is impact, not value. Nor do costs that belong to
         something else, such as an insurance premium or an unrelated utility
         bill.</p>
-        <p>A warehouse label-printing server: £8,000 of hardware, £2,500 to
-        install and configure, £1,500 in software licences. AV is £12,000.
-        The warehouse ships £3 million of goods a year through it, and that
+        <p>A warehouse label-printing server: $8,000 of hardware, $2,500 to
+        install and configure, $1,500 in software licences. AV is $12,000.
+        The warehouse ships $3 million of goods a year through it, and that
         figure stays out of the sum.</p>
       </div>
 
@@ -1307,15 +1307,15 @@ kbd{font-family:var(--mono);background:var(--card-2);border:1px solid var(--line
           </tbody>
         </table>
         <p>One asset usually faces several threats. Work each row separately,
-        then add the ALEs. Using the £12,000 label server:</p>
+        then add the ALEs. Using the $12,000 label server:</p>
         <table>
           <thead><tr><th>Threat</th><th>EF</th><th>SLE = AV &times; EF</th><th>Frequency</th><th>ARO</th><th>ALE = SLE &times; ARO</th></tr></thead>
           <tbody>
-            <tr><td>Disk failure</td><td>0.25</td><td>£3,000</td><td>Life of 30 months</td><td>0.4</td><td>£1,200</td></tr>
-            <tr><td>Malware infection</td><td>0.50</td><td>£6,000</td><td>Once every 4 years</td><td>0.25</td><td>£1,500</td></tr>
-            <tr><td>Theft</td><td>1.00</td><td>£12,000</td><td>Once every 20 years</td><td>0.05</td><td>£600</td></tr>
-            <tr><td>Overheating shutdown</td><td>0.05</td><td>£600</td><td>4 times a year</td><td>4</td><td>£2,400</td></tr>
-            <tr><td colspan="5"><strong>Total ALE</strong></td><td><strong>£5,700</strong></td></tr>
+            <tr><td>Disk failure</td><td>0.25</td><td>$3,000</td><td>Life of 30 months</td><td>0.4</td><td>$1,200</td></tr>
+            <tr><td>Malware infection</td><td>0.50</td><td>$6,000</td><td>Once every 4 years</td><td>0.25</td><td>$1,500</td></tr>
+            <tr><td>Theft</td><td>1.00</td><td>$12,000</td><td>Once every 20 years</td><td>0.05</td><td>$600</td></tr>
+            <tr><td>Overheating shutdown</td><td>0.05</td><td>$600</td><td>4 times a year</td><td>4</td><td>$2,400</td></tr>
+            <tr><td colspan="5"><strong>Total ALE</strong></td><td><strong>$5,700</strong></td></tr>
           </tbody>
         </table>
         <p>Overheating has the smallest single loss and the largest annual
@@ -1335,8 +1335,8 @@ kbd{font-family:var(--mono);background:var(--card-2);border:1px solid var(--line
         <table>
           <thead><tr><th>Countermeasure</th><th>Effect</th><th>ALE before</th><th>ALE after</th><th>Annual cost</th><th>Net annual value</th></tr></thead>
           <tbody>
-            <tr><td>Improved cooling</td><td>Overheating ARO falls from 4 to 0.5</td><td>£2,400</td><td>£600 &times; 0.5 = £300</td><td>£500</td><td><strong>+£1,600</strong> &mdash; implement</td></tr>
-            <tr><td>Locked server cage</td><td>Theft ARO falls from 0.05 to 0.01</td><td>£600</td><td>£12,000 &times; 0.01 = £120</td><td>£900</td><td><strong>&minus;£420</strong> &mdash; do not implement</td></tr>
+            <tr><td>Improved cooling</td><td>Overheating ARO falls from 4 to 0.5</td><td>$2,400</td><td>$600 &times; 0.5 = $300</td><td>$500</td><td><strong>+$1,600</strong> &mdash; implement</td></tr>
+            <tr><td>Locked server cage</td><td>Theft ARO falls from 0.05 to 0.01</td><td>$600</td><td>$12,000 &times; 0.01 = $120</td><td>$900</td><td><strong>&minus;$420</strong> &mdash; do not implement</td></tr>
           </tbody>
         </table>
         <p>ALE after is the <em>same SLE</em> multiplied by the <em>new
@@ -1473,7 +1473,7 @@ kbd{font-family:var(--mono);background:var(--card-2);border:1px solid var(--line
       <div class="analogy">
         <p class="analogy__tag"><span aria-hidden="true">&#127777;</span> Think of it like&hellip;</p>
         <p class="analogy__title">Triage at an emergency department</p>
-        <p>A triage nurse does not cost each patient's injuries in pounds.
+        <p>A triage nurse does not cost each patient's injuries in dollars.
         They ask two quick questions - how bad, and how urgent - and assign a
         colour. The colours exist so that the person bleeding quietly in the
         corner is seen before the person shouting about a sprained wrist.</p>
@@ -3200,33 +3200,33 @@ kbd{font-family:var(--mono);background:var(--card-2);border:1px solid var(--line
       steps: [
         {
           type: "choice",
-          prompt: "<em>A customer database is valued at £800,000. A breach would destroy about 30% of its value. Historically this occurs roughly once every five years.</em><br><br>Select every correct statement.",
+          prompt: "<em>A customer database is valued at $800,000. A breach would destroy about 30% of its value. Historically this occurs roughly once every five years.</em><br><br>Select every correct statement.",
           hint: "Work it in order: exposure factor first, then SLE, then convert the frequency to ARO.",
           options: [
             "The exposure factor is 0.30",
-            "The SLE is £240,000",
+            "The SLE is $240,000",
             "The ARO is 0.2",
             "The ARO is 5",
-            "The ALE is £48,000",
-            "The ALE is £1,200,000"
+            "The ALE is $48,000",
+            "The ALE is $1,200,000"
           ],
           correct: [0, 1, 2, 4],
           explain: "SLE = 800,000 × 0.30 = 240,000. Once in five years gives ARO = 1/5 = 0.2, not 5 - inverting this is the most common arithmetic slip. ALE = 240,000 × 0.2 = 48,000."
         },
         {
           type: "choice",
-          prompt: "Given an ALE of £48,000, which control decisions are defensible? Select all that apply.",
+          prompt: "Given an ALE of $48,000, which control decisions are defensible? Select all that apply.",
           hint: "Compare annual control cost against annual expected loss.",
           options: [
-            "A control costing £18,000 a year that eliminates the risk is justified",
-            "A control costing £71,000 a year that eliminates the risk is justified",
+            "A control costing $18,000 a year that eliminates the risk is justified",
+            "A control costing $71,000 a year that eliminates the risk is justified",
             "Spending more than the ALE is a worse decision than accepting the risk",
             "The ALE exists to be compared against control cost",
             "Emotional weight of the risk should override the arithmetic",
             "Accepting the risk with a named owner and review date is legitimate"
           ],
           correct: [0, 2, 3, 5],
-          explain: "The whole purpose of quantitative analysis is making this comparison possible. Spending £71,000 annually to avoid £48,000 of expected loss destroys value, however uncomfortable that sounds."
+          explain: "The whole purpose of quantitative analysis is making this comparison possible. Spending $71,000 annually to avoid $48,000 of expected loss destroys value, however uncomfortable that sounds."
         },
         {
           type: "match",
@@ -3344,8 +3344,8 @@ kbd{font-family:var(--mono);background:var(--card-2);border:1px solid var(--line
       correct: 2,
       explanation: "MTTR and MTBF measure how systems actually behave. RTO and RPO are requirements the business states, and comparing the two kinds reveals the gap." },
     { tier: "applied",
-      question: "An asset is worth £500,000 and an incident would destroy 40% of its value. What is the SLE?",
-      options: ["£40,000", "£200,000", "£300,000", "£500,000"],
+      question: "An asset is worth $500,000 and an incident would destroy 40% of its value. What is the SLE?",
+      options: ["$40,000", "$200,000", "$300,000", "$500,000"],
       correct: 1,
       explanation: "SLE = AV × EF = 500,000 × 0.40 = 200,000. The exposure factor is the proportion lost in a single occurrence." },
     { tier: "applied",
@@ -3354,10 +3354,10 @@ kbd{font-family:var(--mono);background:var(--card-2);border:1px solid var(--line
       correct: 1,
       explanation: "ARO is occurrences per year, so once in four years is 1/4 = 0.25. Inverting this is the most common arithmetic error under exam pressure." },
     { tier: "applied",
-      question: "A risk has an ALE of £30,000. A control eliminating it costs £52,000 annually. What is the appropriate decision?",
+      question: "A risk has an ALE of $30,000. A control eliminating it costs $52,000 annually. What is the appropriate decision?",
       options: ["Implement the control regardless", "Do not implement; consider accepting or a cheaper mitigation", "Implement and transfer the remainder", "Avoid the risk entirely"],
       correct: 1,
-      explanation: "Spending £52,000 to avoid £30,000 of expected annual loss destroys value. This comparison is precisely what quantitative analysis exists to enable." },
+      explanation: "Spending $52,000 to avoid $30,000 of expected annual loss destroys value. This comparison is precisely what quantitative analysis exists to enable." },
     { tier: "applied",
       question: "Which statement is a policy rather than a standard?",
       options: ["\"Passwords must be at least 14 characters\"", "\"Data at rest must be encrypted using AES-256\"", "\"Company information must be protected against unauthorised disclosure\"", "\"Sessions must time out after 15 minutes\""],
